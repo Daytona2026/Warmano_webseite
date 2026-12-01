@@ -57,7 +57,8 @@ const stepLabels = [
   { label: 'Abschluss', icon: Check },
 ]
 
-export default function BookingWidget() {
+// 3-Jahres-Verträge entfallen (§ 309 Nr. 9 BGB); contractDuration bleibt immer '1year'
+export default function BookingWidget({ initialPackage = 'standard' }: { initialPackage?: string }) {
   const [step, setStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
@@ -65,7 +66,7 @@ export default function BookingWidget() {
   const [portalUrl, setPortalUrl] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [formData, setFormData] = useState({
-    package: 'standard',
+    package: initialPackage,
     contractDuration: '1year' as '1year' | '3years',
     paymentFrequency: 'yearly' as 'yearly' | 'monthly',
     brand: 'Viessmann',
@@ -432,40 +433,6 @@ export default function BookingWidget() {
                       <span className="w-8 h-8 rounded-lg bg-warmano-orange/20 flex items-center justify-center text-warmano-orange text-sm font-bold">1</span>
                       Welches Paket möchten Sie?
                     </h3>
-
-                    {/* Contract Duration Toggle */}
-                    <div className="mb-6">
-                      <label className="block text-sm font-semibold text-warmano-gray-300 mb-3">
-                        Vertragslaufzeit
-                      </label>
-                      <div className="flex gap-3">
-                        <button
-                          onClick={() => updateForm('contractDuration', '1year')}
-                          className={`flex-1 p-4 rounded-xl border-2 transition-all ${
-                            formData.contractDuration === '1year'
-                              ? 'border-warmano-orange bg-warmano-orange/10'
-                              : 'border-warmano-gray-700/50 hover:border-warmano-gray-600'
-                          }`}
-                        >
-                          <span className="font-semibold text-warmano-white">1 Jahr</span>
-                          <p className="text-xs text-warmano-gray-400 mt-1">Jederzeit kündbar</p>
-                        </button>
-                        <button
-                          onClick={() => updateForm('contractDuration', '3years')}
-                          className={`flex-1 p-4 rounded-xl border-2 transition-all relative overflow-hidden ${
-                            formData.contractDuration === '3years'
-                              ? 'border-warmano-orange bg-warmano-orange/10'
-                              : 'border-warmano-gray-700/50 hover:border-warmano-gray-600'
-                          }`}
-                        >
-                          <div className="absolute top-0 right-0 bg-green-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-bl-lg flex items-center gap-1">
-                            <Gift className="w-3 h-3" /> 1. Jahr gratis
-                          </div>
-                          <span className="font-semibold text-warmano-white">3 Jahre</span>
-                          <p className="text-xs text-warmano-gray-400 mt-1">Nur 2 Jahre zahlen</p>
-                        </button>
-                      </div>
-                    </div>
 
                     {/* Package Selection */}
                     <div className="space-y-3 mb-6">

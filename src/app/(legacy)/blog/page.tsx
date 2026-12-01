@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Footer from '@/components/sections/Footer'
 import Link from 'next/link'
 import { ArrowLeft, Calendar, User, Tag, ArrowRight } from 'lucide-react'
 import Container from '@/components/ui/Container'
@@ -100,6 +101,7 @@ export default async function BlogPage() {
   const posts = result.posts || []
 
   return (
+    <>
     <main className="min-h-screen bg-warmano-black pt-24 pb-16">
       <Container>
         <Link
@@ -147,5 +149,7 @@ export default async function BlogPage() {
         )}
       </Container>
     </main>
+    <Footer />
+    </>
   )
 }

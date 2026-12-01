@@ -7,19 +7,20 @@ import Container from '@/components/ui/Container'
 
 const footerLinks = {
   services: [
-    { name: 'Wartung', href: '/#services' },
-    { name: 'Preise', href: '/#pricing' },
-    { name: 'Buchen', href: '/#booking' },
-    { name: 'FAQ', href: '/#faq' },
+    { name: 'Wartung', href: '/#ablauf' },
+    { name: 'Pakete', href: '/#pakete' },
+    { name: 'Buchen', href: '/buchen' },
+    { name: 'Notdienst', href: '/#notdienst' },
   ],
   company: [
     { name: 'Über uns', href: '/#' },
-    { name: 'Kontakt', href: '/#booking' },
+    { name: 'Kontakt', href: '/buchen' },
   ],
   legal: [
     { name: 'Impressum', href: '/impressum' },
     { name: 'Datenschutz', href: '/datenschutz' },
     { name: 'AGB', href: '/agb' },
+    { name: 'Vertrag kündigen', href: '/kuendigen' },
   ],
 }
 

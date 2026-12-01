@@ -1,9 +1,10 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { Cookie, X, Settings, Check } from 'lucide-react'
+import { X } from 'lucide-react'
 import Link from 'next/link'
+import { buttonBase, buttonVariants } from '@/components/site/ButtonLink'
+import { cn } from '@/lib/utils'
 
 type CookieConsent = {
   necessary: boolean
@@ -76,169 +77,125 @@ export default function CookieBanner() {
 
   if (!showBanner) return null
 
+  const secondary = cn(buttonBase, buttonVariants.secondary)
+  const primary = cn(buttonBase, buttonVariants.primary)
+
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0, y: 100 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 100 }}
-        transition={{ duration: 0.4, ease: [0.25, 0.4, 0.25, 1] }}
-        className="fixed bottom-0 left-0 right-0 z-100 p-4 sm:p-6"
+    <div className="fixed inset-x-0 bottom-0 z-100 p-4 sm:p-6" role="region" aria-label="Cookie-Hinweis">
+      <div className="mx-auto max-w-content rounded-sm border border-line bg-canvas p-5 text-body text-graphite sm:p-6">
+        {!showSettings && (
+          <>
+            <h2 className="text-card-title text-ink">Diese Website verwendet Cookies</h2>
+            <p className="mt-2 max-w-[65ch]">
+              Wir verwenden Cookies, um Ihnen die bestmögliche Erfahrung auf unserer Website zu bieten. Technisch
+              notwendige Cookies sind für die Grundfunktionen der Website erforderlich. Weitere Informationen finden Sie
+              in unserer{' '}
+              <Link href="/datenschutz" className="text-ink underline underline-offset-4">
+                Datenschutzerklärung
+              </Link>
+              .
+            </p>
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <button type="button" onClick={() => setShowSettings(true)} className={secondary}>
+                Einstellungen
+              </button>
+              <button type="button" onClick={acceptNecessary} className={secondary}>
+                Nur notwendige
+              </button>
+              <button type="button" onClick={acceptAll} className={primary}>
+                Alle akzeptieren
+              </button>
+            </div>
+          </>
+        )}
+
+        {showSettings && (
+          <>
+            <div className="flex items-center justify-between">
+              <h2 className="text-card-title text-ink">Cookie-Einstellungen</h2>
+              <button
+                type="button"
+                onClick={() => setShowSettings(false)}
+                className="-mr-2.5 inline-flex size-11 items-center justify-center rounded-sm text-ink"
+                aria-label="Einstellungen schließen"
+              >
+                <X size={20} strokeWidth={1.5} aria-hidden />
+              </button>
+            </div>
+
+            <div className="mt-4 divide-y divide-line-soft border-y border-line-soft">
+              <ConsentRow
+                title="Notwendige Cookies"
+                text="Diese Cookies sind für die Grundfunktionen der Website erforderlich und können nicht deaktiviert werden."
+                checked
+                disabled
+              />
+              <ConsentRow
+                title="Funktionale Cookies"
+                text="Diese Cookies ermöglichen erweiterte Funktionen und Personalisierung, z.B. das Speichern Ihrer Einstellungen."
+                checked={consent.functional}
+                onChange={() => setConsent((prev) => ({ ...prev, functional: !prev.functional }))}
+              />
+              <ConsentRow
+                title="Analyse-Cookies"
+                text="Diese Cookies helfen uns zu verstehen, wie Besucher mit der Website interagieren, und ermöglichen uns, sie zu verbessern."
+                checked={consent.analytics}
+                onChange={() => setConsent((prev) => ({ ...prev, analytics: !prev.analytics }))}
+              />
+            </div>
+
+            <div className="mt-5 flex flex-col gap-3 sm:flex-row">
+              <button type="button" onClick={acceptNecessary} className={secondary}>
+                Nur notwendige
+              </button>
+              <button type="button" onClick={saveSettings} className={primary}>
+                Auswahl speichern
+              </button>
+            </div>
+          </>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function ConsentRow({
+  title,
+  text,
+  checked,
+  disabled = false,
+  onChange,
+}: {
+  title: string
+  text: string
+  checked: boolean
+  disabled?: boolean
+  onChange?: () => void
+}) {
+  return (
+    <label className={cn('flex items-start justify-between gap-6 py-4', !disabled && 'cursor-pointer')}>
+      <span>
+        <span className="block font-medium text-ink">
+          {title}
+          {disabled && <span className="ml-2 text-fine-print text-pewter">Immer aktiv</span>}
+        </span>
+        <span className="mt-1 block">{text}</span>
+      </span>
+      {/* Toggle: Track ash, aktiver Knopf ink (Radius full nur hier erlaubt) */}
+      <input
+        type="checkbox"
+        role="switch"
+        checked={checked}
+        disabled={disabled}
+        onChange={onChange}
+        className="peer sr-only"
+      />
+      <span
+        aria-hidden
+        className="mt-0.5 flex h-6 w-11 shrink-0 items-center rounded-full bg-ash p-1 transition-colors peer-checked:justify-end peer-checked:bg-ink peer-disabled:opacity-60 peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ink [&>span]:bg-fog peer-checked:[&>span]:bg-canvas"
       >
-        <div className="max-w-4xl mx-auto">
-          <div className="bg-warmano-gray-900 border border-warmano-gray-800 rounded-2xl shadow-2xl overflow-hidden">
-            {/* Main Banner */}
-            {!showSettings && (
-              <div className="p-5 sm:p-6">
-                <div className="flex items-start gap-4">
-                  <div className="hidden sm:flex w-12 h-12 rounded-xl bg-warmano-orange/10 items-center justify-center shrink-0">
-                    <Cookie className="w-6 h-6 text-warmano-orange" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-warmano-white mb-2">
-                      Diese Website verwendet Cookies
-                    </h3>
-                    <p className="text-sm text-warmano-gray-400 leading-relaxed">
-                      Wir verwenden Cookies, um Ihnen die bestmögliche Erfahrung auf unserer Website zu bieten.
-                      Technisch notwendige Cookies sind für die Grundfunktionen der Website erforderlich.
-                      Weitere Informationen finden Sie in unserer{' '}
-                      <Link href="/datenschutz" className="text-warmano-orange hover:underline">
-                        Datenschutzerklärung
-                      </Link>
-                      .
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 mt-5">
-                  <button
-                    onClick={() => setShowSettings(true)}
-                    className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-warmano-gray-400 hover:text-warmano-white border border-warmano-gray-700 hover:border-warmano-gray-600 rounded-lg transition-colors"
-                  >
-                    <Settings className="w-4 h-4" />
-                    Einstellungen
-                  </button>
-                  <button
-                    onClick={acceptNecessary}
-                    className="px-4 py-2.5 text-sm font-medium text-warmano-gray-300 hover:text-warmano-white bg-warmano-gray-800 hover:bg-warmano-gray-700 rounded-lg transition-colors"
-                  >
-                    Nur notwendige
-                  </button>
-                  <button
-                    onClick={acceptAll}
-                    className="px-6 py-2.5 text-sm font-semibold text-white bg-warmano-orange hover:bg-warmano-orange/90 rounded-lg transition-colors shadow-glow-orange"
-                  >
-                    Alle akzeptieren
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {/* Settings Panel */}
-            {showSettings && (
-              <div className="p-5 sm:p-6">
-                <div className="flex items-center justify-between mb-5">
-                  <h3 className="text-lg font-semibold text-warmano-white">Cookie-Einstellungen</h3>
-                  <button
-                    onClick={() => setShowSettings(false)}
-                    className="p-1.5 text-warmano-gray-500 hover:text-warmano-white transition-colors"
-                  >
-                    <X className="w-5 h-5" />
-                  </button>
-                </div>
-
-                <div className="space-y-4">
-                  {/* Necessary Cookies */}
-                  <div className="flex items-start justify-between gap-4 p-4 bg-warmano-gray-800/50 rounded-lg">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="font-medium text-warmano-white">Notwendige Cookies</span>
-                        <span className="text-xs px-2 py-0.5 bg-warmano-gray-700 text-warmano-gray-400 rounded-sm">
-                          Immer aktiv
-                        </span>
-                      </div>
-                      <p className="text-sm text-warmano-gray-400">
-                        Diese Cookies sind für die Grundfunktionen der Website erforderlich und können nicht
-                        deaktiviert werden.
-                      </p>
-                    </div>
-                    <div className="w-12 h-6 bg-warmano-orange/20 rounded-full flex items-center justify-end px-1">
-                      <div className="w-4 h-4 bg-warmano-orange rounded-full flex items-center justify-center">
-                        <Check className="w-2.5 h-2.5 text-white" />
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Functional Cookies */}
-                  <div className="flex items-start justify-between gap-4 p-4 bg-warmano-gray-800/50 rounded-lg">
-                    <div className="flex-1">
-                      <span className="font-medium text-warmano-white block mb-1">Funktionale Cookies</span>
-                      <p className="text-sm text-warmano-gray-400">
-                        Diese Cookies ermöglichen erweiterte Funktionen und Personalisierung, z.B. das Speichern
-                        Ihrer Einstellungen.
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => setConsent((prev) => ({ ...prev, functional: !prev.functional }))}
-                      className={`w-12 h-6 rounded-full flex items-center transition-colors ${
-                        consent.functional ? 'bg-warmano-orange/20 justify-end' : 'bg-warmano-gray-700 justify-start'
-                      } px-1`}
-                    >
-                      <div
-                        className={`w-4 h-4 rounded-full flex items-center justify-center transition-colors ${
-                          consent.functional ? 'bg-warmano-orange' : 'bg-warmano-gray-500'
-                        }`}
-                      >
-                        {consent.functional && <Check className="w-2.5 h-2.5 text-white" />}
-                      </div>
-                    </button>
-                  </div>
-
-                  {/* Analytics Cookies */}
-                  <div className="flex items-start justify-between gap-4 p-4 bg-warmano-gray-800/50 rounded-lg">
-                    <div className="flex-1">
-                      <span className="font-medium text-warmano-white block mb-1">Analyse-Cookies</span>
-                      <p className="text-sm text-warmano-gray-400">
-                        Diese Cookies helfen uns zu verstehen, wie Besucher mit der Website interagieren, und
-                        ermöglichen uns, sie zu verbessern.
-                      </p>
-                    </div>
-                    <button
-                      onClick={() => setConsent((prev) => ({ ...prev, analytics: !prev.analytics }))}
-                      className={`w-12 h-6 rounded-full flex items-center transition-colors ${
-                        consent.analytics ? 'bg-warmano-orange/20 justify-end' : 'bg-warmano-gray-700 justify-start'
-                      } px-1`}
-                    >
-                      <div
-                        className={`w-4 h-4 rounded-full flex items-center justify-center transition-colors ${
-                          consent.analytics ? 'bg-warmano-orange' : 'bg-warmano-gray-500'
-                        }`}
-                      >
-                        {consent.analytics && <Check className="w-2.5 h-2.5 text-white" />}
-                      </div>
-                    </button>
-                  </div>
-                </div>
-
-                <div className="flex flex-col sm:flex-row gap-3 mt-6">
-                  <button
-                    onClick={acceptNecessary}
-                    className="flex-1 px-4 py-2.5 text-sm font-medium text-warmano-gray-300 hover:text-warmano-white bg-warmano-gray-800 hover:bg-warmano-gray-700 rounded-lg transition-colors"
-                  >
-                    Nur notwendige
-                  </button>
-                  <button
-                    onClick={saveSettings}
-                    className="flex-1 px-4 py-2.5 text-sm font-semibold text-white bg-warmano-orange hover:bg-warmano-orange/90 rounded-lg transition-colors"
-                  >
-                    Auswahl speichern
-                  </button>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </motion.div>
-    </AnimatePresence>
+        <span className="size-4 rounded-full" />
+      </span>
+    </label>
   )
 }

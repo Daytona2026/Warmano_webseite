@@ -1,4 +1,5 @@
 import { Metadata } from 'next'
+import Footer from '@/components/sections/Footer'
 import Container from '@/components/ui/Container'
 import Link from 'next/link'
 import { ArrowLeft } from 'lucide-react'
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 
 export default function AGBPage() {
   return (
+    <>
     <main className="min-h-screen bg-warmano-black pt-24 pb-16">
       <Container>
         <Link
@@ -241,5 +243,7 @@ export default function AGBPage() {
         </div>
       </Container>
     </main>
+    <Footer />
+    </>
   )
 }
