@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createReferralLead, getReferralStats } from '@/lib/odoo'
+import { createReferralLead } from '@/lib/odoo'
 
 // Create a referral
 export async function POST(request: NextRequest) {
@@ -32,35 +32,6 @@ export async function POST(request: NextRequest) {
         { status: 500 }
       )
     }
-  } catch (error) {
-    console.error('Referral API error:', error)
-    return NextResponse.json(
-      { success: false, error: 'Serverfehler' },
-      { status: 500 }
-    )
-  }
-}
-
-// Get referral stats for a customer
-export async function GET(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url)
-    const email = searchParams.get('email')
-
-    if (!email) {
-      return NextResponse.json(
-        { success: false, error: 'E-Mail erforderlich' },
-        { status: 400 }
-      )
-    }
-
-    const result = await getReferralStats(email)
-
-    return NextResponse.json({
-      success: result.success,
-      stats: result.stats,
-      error: result.error,
-    })
   } catch (error) {
     console.error('Referral API error:', error)
     return NextResponse.json(

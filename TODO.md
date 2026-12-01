@@ -16,12 +16,16 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 
 ## Recht (Anwalt)
 
+- [ ] AGB § 4 neu: Erstlaufzeit **[12]** Monate, danach unbefristet, monatlich kündbar (ersetzt 1-Jahres-Verlängerung und 3-Jahres-Vertrag, § 309 Nr. 9 BGB). Prüfen und Zahl bestätigen.
+- [ ] Buchung: Button „Weiter zur Vertragsunterschrift“ – prüfen, ob der Vertragsschluss (Odoo Sign) die Button-Lösung nach § 312j Abs. 3 BGB erfüllt.
+- [ ] Datenschutz: BayLDA als Aufsichtsbehörde und Abschnitt „Buchung und Kündigungsformular“ ergänzt – prüfen lassen.
+
 - [ ] Feinzeile Pakete: „Laufzeit **[12]** Monate, danach monatlich kündbar.“ (`src/components/site/Pakete.tsx`)
 - [ ] FAQ „Wie kann ich kündigen?“ → „[Fristen gemäß finaler AGB.]“; ebenso Einleitung auf `/kuendigen`.
 - [ ] `/kuendigen`: Formular, Bestätigungsseite und Bestätigungs-Mail gegen § 312k BGB prüfen lassen.
 - [ ] AGB-Seite (`/agb`) inhaltlich prüfen – enthält ggf. noch 3-Jahres-Regelungen.
-- [ ] Odoo-Seite: `src/lib/odoo.ts` kennt noch `3years` (Vertragstext „1. Jahr gratis“, Abo-Laufzeit). Über UI und API nicht mehr erreichbar, bei Gelegenheit entfernen; Sign-Vorlage in Odoo prüfen.
-- [ ] Odoo-Livechat (`OdooLiveChat`) lädt unabhängig von der Cookie-Einwilligung – datenschutzrechtlich prüfen.
+- [ ] 3-Jahres-Zweige in `src/lib/odoo.ts` entfernt – Sign-Vorlage in Odoo prüfen (enthält ggf. noch „1. Jahr gratis“).
+- [x] Odoo-LiveChat lädt erst nach Einwilligung in funktionale Cookies; „Cookie-Einstellungen“ im Footer.
 
 ## Inhalte / Platzhalter
 
@@ -30,8 +34,7 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 - [ ] Protokoll-Beispiel: „Vorlauftemperatur – **[Wert]** °C“, „Techniker: **[Name]**“ (`src/components/site/Protokoll.tsx`)
 - [ ] „Beispielprotokoll als PDF“: erst mit echtem anonymisiertem PDF → `SAMPLE_PROTOCOL_PDF_URL` in `src/lib/site.ts` setzen.
 - [ ] Abschnitt „Wer zu Ihnen kommt“: erst mit echten Teamfotos bauen (`SHOW_TEAM_SECTION`), Aussage „Angestellte Fachkräfte … keine Subunternehmer“ vorher mit der Realität abgleichen.
-- [ ] Seitentitel/Description in `src/app/layout.tsx` stammen von der alten Seite („digitales Scheckheft“) – neu formulieren.
-- [ ] `StructuredData.tsx`: FAQ-Schema passt nicht mehr zu den sichtbaren Fragen; an die neue FAQ angleichen.
+- [x] Seitentitel/Description neu, strukturierte Daten ohne erfundene Angaben (Telefon, Profile, Öffnungszeiten).
 
 ## Bilder (docs/IMAGES.md)
 
@@ -45,9 +48,12 @@ Fehlen noch alle. Ablage unter `public/images/` – beim nächsten Build werden 
 
 ## Technik / Qualität
 
+- [ ] **Datenleck auf der Live-Seite (main):** `/kundenbereich` und `/api/invoices`, `/api/support` (GET), `/api/referral` (GET) geben Rechnungen, Tickets und Empfehlungsdaten zu jeder beliebigen E-Mail-Adresse ohne Anmeldung heraus. Auf diesem Branch entfernt; Kundendaten nur noch über das Odoo-Portal mit Login. Auf `main` als Hotfix beheben.
+- [ ] `/api/support` und `/api/referral` (POST) werden von keiner Seite mehr genutzt – behalten oder entfernen.
+
 - [ ] **LCP** mit echtem Hero-Bild neu messen. Aktuell (Lighthouse mobil, ohne Bilder): Performance 94, Accessibility 100, Best Practices 100, SEO 100, LCP 3,0 s. LCP-Element ist derzeit der Text des Cookie-Banners (erscheint nach 1 s) – mit Hero-Foto (`fetchPriority="high"`) sollte das Bild LCP werden. Ziel < 2,0 s.
 - [ ] Mobil bricht die Hero-Unterzeile bei 390 px auf zwei Zeilen um (DESIGN.md: eine Zeile) – kürzen oder akzeptieren.
 - [ ] Protokoll-Handyrahmen nutzt Radius 8 px (`md`), weil DESIGN.md keine größeren Radien erlaubt – ggf. Ausnahme definieren.
-- [ ] Noch im alten Look (`src/app/(legacy)/`): `/buchen` (BookingWidget), `/kundenbereich`, `/blog`, `/datenschutz`, `/agb`. Schrittweise auf DESIGN.md umstellen; danach `legacy.css`, framer-motion und die alten Sektionen entfernen.
+- [x] Alle Seiten im neuen Design; alter Look, framer-motion und alte Komponenten entfernt.
 - [ ] `/kuendigen` gegen das echte Odoo testen (Helpdesk-Ticket wird angelegt?) und im Helpdesk-Team die automatische Eingangsbestätigung per E-Mail aktivieren.
 - [ ] Deployment prüfen: IONOS-Deploy-Workflow und `vercel.json` mit Next 16 / Node-Version testen, bevor gemergt wird.

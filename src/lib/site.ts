@@ -60,6 +60,32 @@ export const PACKAGES: Package[] = [
   },
 ]
 
+// Sichtbare FAQ der Startseite; die ohne Platzhalter gehen auch in die strukturierten Daten
+export const FAQ = [
+  {
+    question: 'Bleibt meine Herstellergarantie erhalten?',
+    answer: 'Ja. Wir warten nach Herstellervorgabe und dokumentieren jeden Schritt im Protokoll.',
+  },
+  {
+    question: 'Was passiert, wenn bei der Wartung ein Defekt auffällt?',
+    answer:
+      'Sie erhalten vorab einen Festpreis für die Reparatur. Je nach Paket ist Material bis 100 € oder 250 € bereits enthalten.',
+  },
+  {
+    question: 'In welchem Gebiet sind Sie unterwegs?',
+    answer: 'München und Umland: [Landkreise/PLZ-Bereiche].',
+  },
+  {
+    question: 'Welche Wärmepumpen warten Sie?',
+    answer: 'Luft-Wasser-Wärmepumpen aller gängigen Hersteller. [Sole/Wasser ergänzen, falls angeboten.]',
+  },
+  {
+    question: 'Wie kann ich kündigen?',
+    answer:
+      'Jederzeit online über den Button „Vertrag kündigen“ im Footer oder im Kundenkonto. [Fristen gemäß finaler AGB.]',
+  },
+]
+
 export const NAV_LINKS = [
   { label: 'Wartung', href: '/#ablauf' },
   { label: 'Pakete', href: '/#pakete' },
@@ -68,6 +94,7 @@ export const NAV_LINKS = [
 ]
 
 export const FOOTER_LINKS = [
+  { label: 'Ratgeber', href: '/blog' },
   { label: 'Impressum', href: '/impressum' },
   { label: 'Datenschutz', href: '/datenschutz' },
   { label: 'AGB', href: '/agb' },

@@ -1,0 +1,178 @@
+import type { Metadata } from 'next'
+import Link from 'next/link'
+import LegalPage from '@/components/site/LegalPage'
+
+export const metadata: Metadata = {
+  title: 'AGB | Warmano',
+  description: 'Allgemeine Geschäftsbedingungen – Warmano ist eine Marke der Leibinger Asset Management GmbH.',
+}
+
+export default function AGBPage() {
+  return (
+    <LegalPage title="Allgemeine Geschäftsbedingungen" updated="Dezember 2026">
+      <section>
+        <h2>§ 1 Geltungsbereich</h2>
+        <p>
+          (1) Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge zwischen der Leibinger Asset
+          Management GmbH, Herterichstraße 174, 81476 München, handelnd unter der Marke &bdquo;WARMANO&ldquo;
+          (nachfolgend &bdquo;Anbieter&ldquo;) und dem Kunden über Wartungsdienstleistungen für Wärmepumpen.
+        </p>
+        <p>
+          (2) Abweichende Bedingungen des Kunden werden nicht anerkannt, es sei denn, der Anbieter stimmt ihrer Geltung
+          ausdrücklich schriftlich zu.
+        </p>
+        <p>
+          (3) Diese AGB gelten auch für alle zukünftigen Geschäftsbeziehungen, auch wenn sie nicht nochmals ausdrücklich
+          vereinbart werden.
+        </p>
+      </section>
+
+      <section>
+        <h2>§ 2 Vertragsschluss</h2>
+        <p>
+          (1) Die Darstellung der Leistungen auf der Website stellt kein rechtlich bindendes Angebot, sondern eine
+          Aufforderung zur Abgabe eines Angebots dar.
+        </p>
+        <p>
+          (2) Durch Absenden des Buchungsformulars gibt der Kunde ein verbindliches Angebot ab. Der Vertrag kommt
+          zustande, wenn der Anbieter das Angebot durch eine Auftragsbestätigung per E-Mail annimmt.
+        </p>
+        <p>
+          (3) Der Vertragstext wird vom Anbieter gespeichert. Der Kunde kann diesen vor Absenden der Bestellung über die
+          übliche Browserfunktion ausdrucken. Der Anbieter sendet dem Kunden außerdem eine Auftragsbestätigung mit allen
+          Bestelldaten an die von ihm angegebene E-Mail-Adresse.
+        </p>
+      </section>
+
+      <section>
+        <h2>§ 3 Leistungsbeschreibung</h2>
+        <p>(1) Der Umfang der Wartungsleistungen richtet sich nach dem gewählten Paket (Basis, Standard, Premium).</p>
+        <p>
+          (2) Die Wartung umfasst die Prüfung und Instandhaltung der Wärmepumpe nach Herstellervorgaben sowie die
+          Erstellung eines digitalen Wartungsprotokolls.
+        </p>
+        <p>
+          (3) Die genauen Leistungen der einzelnen Pakete sind auf der Website beschrieben und werden
+          Vertragsbestandteil.
+        </p>
+        <p>
+          (4) Der Anbieter ist berechtigt, die Wartungsleistungen durch qualifizierte Subunternehmer erbringen zu
+          lassen.
+        </p>
+      </section>
+
+      <section>
+        <h2>§ 4 Vertragslaufzeit und Kündigung</h2>
+        <p>
+          (1) Der Vertrag hat eine Erstlaufzeit von [12] Monaten. Danach verlängert er sich auf unbestimmte Zeit und
+          kann jederzeit mit einer Frist von einem Monat gekündigt werden.
+        </p>
+        <p>(2) Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.</p>
+        <p>
+          (3) Die Kündigung bedarf der Textform (E-Mail an info@warmano.de genügt). Sie kann außerdem jederzeit online
+          über den Button „Vertrag kündigen“ auf warmano.de/kuendigen erklärt werden.
+        </p>
+      </section>
+
+      <section>
+        <h2>§ 5 Preise und Zahlung</h2>
+        <p>
+          (1) Es gelten die zum Zeitpunkt der Buchung angegebenen Preise. Alle Preise verstehen sich inklusive der
+          gesetzlichen Mehrwertsteuer.
+        </p>
+        <p>(2) Die Zahlungsmodalitäten richten sich nach der gewählten Option:</p>
+        <ul>
+          <li>
+            <strong>Jährliche Zahlung:</strong> Der Jahresbetrag ist bei Vertragsbeginn bzw. zu jedem Vertragsjahr im
+            Voraus fällig.
+          </li>
+          <li>
+            <strong>Monatliche Zahlung:</strong> Der monatliche Betrag ist jeweils zum Monatsanfang fällig. Die
+            monatliche Zahlweise setzt ein SEPA-Lastschriftmandat voraus.
+          </li>
+        </ul>
+        <p>(3) Die Zahlung erfolgt per SEPA-Lastschrift, Kreditkarte oder Überweisung.</p>
+      </section>
+
+      <section>
+        <h2>§ 6 Terminvereinbarung</h2>
+        <p>(1) Die Terminvereinbarung für die Wartung erfolgt in Abstimmung mit dem Kunden per E-Mail oder Telefon.</p>
+        <p>
+          (2) Der Kunde ist verpflichtet, den vereinbarten Termin einzuhalten und den Zugang zur Wärmepumpe zu
+          gewährleisten.
+        </p>
+        <p>
+          (3) Bei Nichterreichbarkeit oder fehlendem Zugang zum vereinbarten Termin kann der Anbieter eine
+          Aufwandsentschädigung von 50 € für die Anfahrt berechnen.
+        </p>
+        <p>(4) Die Terminvorlaufzeiten richten sich nach dem gewählten Paket und sind auf der Website beschrieben.</p>
+      </section>
+
+      <section>
+        <h2>§ 7 Widerrufsrecht</h2>
+        <p>
+          Verbraucher haben ein 14-tägiges Widerrufsrecht. Einzelheiten zum Widerrufsrecht ergeben sich aus der
+          Widerrufsbelehrung, die dem Kunden bei Vertragsschluss übermittelt wird.
+        </p>
+        <div>
+          <h3>Widerrufsbelehrung</h3>
+          <p>Widerrufsrecht</p>
+          <p>
+            Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die
+            Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.
+          </p>
+          <p>
+            Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Leibinger Asset Management GmbH, Herterichstraße 174, 81476
+            München, E-Mail: info@warmano.de, Tel: +49 89 99 95 14-133) mittels einer eindeutigen Erklärung (z. B. ein
+            mit der Post versandter Brief oder E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren.
+          </p>
+          <p>Folgen des Widerrufs</p>
+          <p>
+            Wenn Sie diesen Vertrag widerrufen, haben wir Ihnen alle Zahlungen, die wir von Ihnen erhalten haben,
+            unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über
+            Ihren Widerruf dieses Vertrags bei uns eingegangen ist.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>§ 8 Haftung</h2>
+        <p>(1) Der Anbieter haftet unbeschränkt für Vorsatz und grobe Fahrlässigkeit.</p>
+        <p>
+          (2) Bei leichter Fahrlässigkeit haftet der Anbieter nur bei Verletzung wesentlicher Vertragspflichten
+          (Kardinalpflichten) und begrenzt auf den vorhersehbaren, vertragstypischen Schaden.
+        </p>
+        <p>
+          (3) Die Haftung für Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit bleibt unberührt.
+        </p>
+        <p>
+          (4) Die vorstehenden Haftungsbeschränkungen gelten auch für die persönliche Haftung der Mitarbeiter, Vertreter
+          und Erfüllungsgehilfen des Anbieters.
+        </p>
+      </section>
+
+      <section>
+        <h2>§ 9 Datenschutz</h2>
+        <p>
+          Die Verarbeitung personenbezogener Daten erfolgt gemäß unserer{' '}
+          <Link href="/datenschutz">Datenschutzerklärung</Link>.
+        </p>
+      </section>
+
+      <section>
+        <h2>§ 10 Schlussbestimmungen</h2>
+        <p>(1) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts.</p>
+        <p>
+          (2) Ist der Kunde Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches
+          Sondervermögen, ist Gerichtsstand für alle Streitigkeiten München.
+        </p>
+        <p>
+          (3) Sollten einzelne Bestimmungen dieses Vertrages unwirksam sein oder werden, so berührt dies die Wirksamkeit
+          der übrigen Bestimmungen nicht. Die unwirksame Bestimmung ist durch eine wirksame zu ersetzen, die dem
+          wirtschaftlichen Zweck der unwirksamen Bestimmung am nächsten kommt.
+        </p>
+        <p>(4) Die Vertragssprache ist Deutsch.</p>
+      </section>
+    </LegalPage>
+  )
+}

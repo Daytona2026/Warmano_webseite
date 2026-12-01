@@ -1,28 +1,20 @@
 'use client'
 
+import { useSyncExternalStore } from 'react'
 import Script from 'next/script'
+import { readConsent, subscribeConsent } from '@/lib/consent'
 
 const ODOO_URL = 'https://warmano.odoo.com'
 
+// Lädt den Odoo-LiveChat erst nach Einwilligung in funktionale Cookies
 export default function OdooLiveChat() {
-  return (
-    <>
-      <Script
-        id="odoo-livechat"
-        strategy="lazyOnload"
-        dangerouslySetInnerHTML={{
-          __html: `
-            (function() {
-              var script = document.createElement('script');
-              script.type = 'text/javascript';
-              script.async = true;
-              script.src = '${ODOO_URL}/im_livechat/loader/1';
-              var s = document.getElementsByTagName('script')[0];
-              s.parentNode.insertBefore(script, s);
-            })();
-          `,
-        }}
-      />
-    </>
+  const allowed = useSyncExternalStore(
+    subscribeConsent,
+    () => readConsent()?.functional ?? false,
+    () => false,
   )
+
+  if (!allowed) return null
+
+  return <Script id="odoo-livechat" strategy="lazyOnload" src={`${ODOO_URL}/im_livechat/loader/1`} />
 }

@@ -1,5 +1,4 @@
 @import 'tailwindcss';
-@import './legacy.css';
 
 /*
   Warmano Designsystem – Tokens 1:1 aus DESIGN.md.
@@ -102,5 +101,59 @@
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
     }
+  }
+}
+
+/* Fließtext aus Odoo (Blog) und Rechtstexte: nur Elemente, keine Klassen nötig */
+@layer components {
+  .prose-warmano {
+    @apply text-body-lg text-graphite;
+  }
+  .prose-warmano > * + *,
+  .prose-warmano section > * + * {
+    margin-top: 1rem;
+  }
+  .prose-warmano h2 {
+    @apply mt-12 text-[24px] leading-tight font-medium tracking-[-0.3px] text-ink;
+  }
+  .prose-warmano h3 {
+    @apply mt-8 text-card-title text-ink;
+  }
+  .prose-warmano h4 {
+    @apply mt-6 font-medium text-ink;
+  }
+  .prose-warmano :is(h2, h3, h4) + * {
+    margin-top: 0.5rem;
+  }
+  .prose-warmano a {
+    @apply text-ink underline underline-offset-4;
+  }
+  .prose-warmano strong {
+    @apply font-semibold text-ink;
+  }
+  .prose-warmano ul {
+    @apply list-disc pl-6;
+  }
+  .prose-warmano ol {
+    @apply list-decimal pl-6;
+  }
+  .prose-warmano li + li {
+    margin-top: 0.375rem;
+  }
+  .prose-warmano blockquote {
+    @apply border-l-2 border-line pl-4;
+  }
+  .prose-warmano img {
+    @apply h-auto max-w-full rounded-md;
+  }
+  .prose-warmano code {
+    @apply rounded-sm bg-ash px-1 text-[0.9em];
+  }
+  .prose-warmano table {
+    @apply w-full text-body;
+  }
+  .prose-warmano th,
+  .prose-warmano td {
+    @apply border-b border-line-soft py-2 pr-4 text-left align-top;
   }
 }

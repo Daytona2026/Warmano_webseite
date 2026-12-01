@@ -5,15 +5,7 @@ import { X } from 'lucide-react'
 import Link from 'next/link'
 import { buttonBase, buttonVariants } from '@/components/site/ButtonLink'
 import { cn } from '@/lib/utils'
-
-type CookieConsent = {
-  necessary: boolean
-  functional: boolean
-  analytics: boolean
-  timestamp: number
-}
-
-const COOKIE_CONSENT_KEY = 'warmano_cookie_consent'
+import { CONSENT_EVENT, COOKIE_CONSENT_KEY, OPEN_SETTINGS_EVENT, readConsent, type CookieConsent } from '@/lib/consent'
 
 export default function CookieBanner() {
   const [showBanner, setShowBanner] = useState(false)
@@ -25,21 +17,20 @@ export default function CookieBanner() {
     timestamp: 0,
   })
 
+  // „Cookie-Einstellungen“ im Footer öffnet die Auswahl erneut (Widerruf jederzeit möglich)
   useEffect(() => {
-    // Check if consent was already given
-    const storedConsent = localStorage.getItem(COOKIE_CONSENT_KEY)
-    if (storedConsent) {
-      try {
-        const parsed = JSON.parse(storedConsent) as CookieConsent
-        // Show banner again after 1 year
-        const oneYear = 365 * 24 * 60 * 60 * 1000
-        if (Date.now() - parsed.timestamp < oneYear) {
-          return
-        }
-      } catch {
-        // Invalid stored consent, show banner
-      }
+    const open = () => {
+      setConsent((prev) => readConsent() ?? prev)
+      setShowSettings(true)
+      setShowBanner(true)
     }
+    window.addEventListener(OPEN_SETTINGS_EVENT, open)
+    return () => window.removeEventListener(OPEN_SETTINGS_EVENT, open)
+  }, [])
+
+  useEffect(() => {
+    // Gültige Einwilligung (jünger als ein Jahr) vorhanden: kein Banner
+    if (readConsent()) return
     // Small delay to prevent flash on page load
     const timer = setTimeout(() => setShowBanner(true), 1000)
     return () => clearTimeout(timer)
@@ -48,6 +39,7 @@ export default function CookieBanner() {
   const saveConsent = (newConsent: CookieConsent) => {
     const consentWithTimestamp = { ...newConsent, timestamp: Date.now() }
     localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(consentWithTimestamp))
+    window.dispatchEvent(new Event(CONSENT_EVENT))
     setConsent(consentWithTimestamp)
     setShowBanner(false)
     setShowSettings(false)

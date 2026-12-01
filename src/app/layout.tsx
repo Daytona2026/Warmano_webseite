@@ -4,6 +4,8 @@ import './globals.css'
 import StructuredData from '@/components/StructuredData'
 import CookieBanner from '@/components/CookieBanner'
 import OdooLiveChat from '@/components/OdooLiveChat'
+import { hasImage } from '@/lib/images'
+import { COMPANY } from '@/lib/site'
 
 const manrope = Manrope({
   subsets: ['latin'],
@@ -12,36 +14,34 @@ const manrope = Manrope({
   variable: '--font-manrope',
 })
 
+const TITLE = 'Wärmepumpen-Wartung in München | Warmano'
+const DESCRIPTION =
+  'Wartungs-Abo für Ihre Wärmepumpe in München und Umland. Ab 249 € im Jahr, Termin in 1 bis 10 Tagen, alle Marken. Mit Protokoll als Nachweis für die Herstellergarantie.'
+// og-image.jpg erst einbinden, wenn die Datei existiert (docs/IMAGES.md)
+const OG_IMAGES = hasImage('og-image.jpg')
+  ? [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'Warmano Wärmepumpen-Wartung' }]
+  : undefined
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://warmano.de'),
-  title: 'WARMANO | Professionelle Wärmepumpen-Wartung & Service',
-  description: 'Ihr Partner für Wärmepumpen-Wartung in München. Transparente Festpreise, digitales Scheckheft, schnelle Termine. Ab 249€/Jahr als Subscription.',
-  keywords: ['Wärmepumpe', 'Wartung', 'Service', 'München', 'Bayern', 'Heizung', 'Subscription', 'Festpreis'],
-  authors: [{ name: 'Leibinger Asset Management GmbH' }],
-  creator: 'WARMANO',
-  publisher: 'Leibinger Asset Management GmbH',
+  title: TITLE,
+  description: DESCRIPTION,
+  authors: [{ name: COMPANY }],
+  publisher: COMPANY,
   robots: 'index, follow',
   openGraph: {
     type: 'website',
     locale: 'de_DE',
     url: 'https://warmano.de',
-    siteName: 'WARMANO',
-    title: 'WARMANO | Professionelle Wärmepumpen-Wartung & Service',
-    description: 'Ihr Partner für Wärmepumpen-Wartung in München. Transparente Festpreise, digitales Scheckheft, schnelle Termine.',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'WARMANO - Wärmepumpen-Wartung & Service',
-      },
-    ],
+    siteName: 'Warmano',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: OG_IMAGES,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'WARMANO | Professionelle Wärmepumpen-Wartung & Service',
-    description: 'Ihr Partner für Wärmepumpen-Wartung in München. Transparente Festpreise, digitales Scheckheft, schnelle Termine.',
-    images: ['/og-image.jpg'],
+    card: OG_IMAGES ? 'summary_large_image' : 'summary',
+    title: TITLE,
+    description: DESCRIPTION,
   },
 }
 
