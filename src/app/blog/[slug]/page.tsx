@@ -8,7 +8,7 @@ import { getBlogPost, getBlogPosts } from '@/lib/odoo'
 export const revalidate = 300 // Revalidate every 5 minutes
 
 interface PageProps {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 function formatDate(dateString: string): string {
@@ -21,7 +21,7 @@ function formatDate(dateString: string): string {
 }
 
 function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim()
+  return html.replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').trim();
 }
 
 function estimateReadTime(content: string): number {
@@ -31,7 +31,8 @@ function estimateReadTime(content: string): number {
   return Math.max(1, Math.ceil(wordCount / wordsPerMinute))
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const params = await props.params;
   const result = await getBlogPost(params.slug)
 
   if (!result.success || !result.post) {
@@ -68,7 +69,8 @@ export async function generateStaticParams() {
   }))
 }
 
-export default async function BlogPostPage({ params }: PageProps) {
+export default async function BlogPostPage(props: PageProps) {
+  const params = await props.params;
   const result = await getBlogPost(params.slug)
 
   if (!result.success || !result.post) {

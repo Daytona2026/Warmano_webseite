@@ -33,7 +33,6 @@ export default function CookieBanner() {
         // Show banner again after 1 year
         const oneYear = 365 * 24 * 60 * 60 * 1000
         if (Date.now() - parsed.timestamp < oneYear) {
-          setConsent(parsed)
           return
         }
       } catch {
