@@ -1,60 +1,68 @@
-import Header from '@/components/sections/Header'
-import Hero from '@/components/sections/Hero'
-import TrustSection from '@/components/sections/TrustSection'
-import ProblemSection from '@/components/sections/ProblemSection'
-import SolutionSection from '@/components/sections/SolutionSection'
-import PricingSection from '@/components/sections/PricingSection'
-import PricingComparison from '@/components/sections/PricingComparison'
-import TestimonialsSection from '@/components/sections/TestimonialsSection'
-import BookingWidget from '@/components/sections/BookingWidget'
-import FAQSection from '@/components/sections/FAQSection'
-import SupportForm from '@/components/sections/SupportForm'
-import ReferralProgram from '@/components/sections/ReferralProgram'
-import CTASection from '@/components/sections/CTASection'
-import Footer from '@/components/sections/Footer'
+import SiteNav from '@/components/site/SiteNav'
+import FullBleedSection from '@/components/site/FullBleedSection'
+import ButtonLink from '@/components/site/ButtonLink'
+import Ablauf from '@/components/site/Ablauf'
+import Protokoll from '@/components/site/Protokoll'
+import Pakete from '@/components/site/Pakete'
+import Faq from '@/components/site/Faq'
+import SiteFooter from '@/components/site/SiteFooter'
 
 export default function Home() {
   return (
     <>
-      <Header />
+      <SiteNav />
       <main>
-        {/* 1. Hook: Starke Headline + Preis + CTA */}
-        <Hero />
+        <FullBleedSection
+          image="hero-day"
+          alt="Wärmepumpe vor einem modernen Einfamilienhaus am Vormittag"
+          tone="day"
+          priority
+          titleAs="h1"
+          title="Wärmepumpen-Wartung"
+          subline="Ab 249 € im Jahr · Termin in 1 bis 10 Tagen · Alle Marken"
+        >
+          <ButtonLink href="#pakete">Mitglied werden</ButtonLink>
+          <ButtonLink href="#ablauf" variant="photo">
+            So läuft&apos;s
+          </ButtonLink>
+        </FullBleedSection>
 
-        {/* 2. Trust: Marken + Vertrauen */}
-        <TrustSection />
+        <FullBleedSection
+          id="notdienst"
+          image="night-service"
+          alt="Wärmepumpe im Schnee vor einem beleuchteten Haus bei Nacht"
+          tone="night"
+          title="Auch nachts erreichbar"
+          subline="24/7 Notfall-Hotline im Premium-Paket · Vor Ort in 1 bis 2 Tagen"
+        >
+          <ButtonLink href="/?paket=premium#pakete" variant="photo">
+            Premium ansehen
+          </ButtonLink>
+        </FullBleedSection>
 
-        {/* 3. Problem: Warum ist es schwierig? */}
-        <ProblemSection />
+        <Ablauf />
+        <Protokoll />
+        <Pakete />
 
-        {/* 4. Lösung: Wie wir es besser machen */}
-        <SolutionSection />
+        {/* „Wer zu Ihnen kommt“ fehlt bewusst: erst mit echten Teamfotos (SHOW_TEAM_SECTION) */}
 
-        {/* 5. Social Proof: Kundenbewertungen */}
-        <TestimonialsSection />
+        <section className="px-6 pb-8 md:px-8">
+          <p className="mx-auto max-w-content text-center text-body text-pewter">
+            Wir warten alle gängigen Marken: Viessmann · Bosch · Vaillant · Daikin · Mitsubishi Electric · Panasonic ·
+            Stiebel Eltron · Buderus
+          </p>
+        </section>
 
-        {/* 6. Pricing: Pakete auswählen */}
-        <PricingSection />
+        <Faq />
 
-        {/* 6b. Pricing Comparison: Details vergleichen */}
-        <PricingComparison />
-
-        {/* 7. Booking: Direkt buchen */}
-        <BookingWidget />
-
-        {/* 8. FAQ: Letzte Fragen klären */}
-        <FAQSection />
-
-        {/* 9. Support: Hilfe & Tickets */}
-        <SupportForm />
-
-        {/* 10. Empfehlungsprogramm */}
-        <ReferralProgram />
-
-        {/* 11. Final CTA */}
-        <CTASection />
+        <section className="flex flex-col items-center bg-ash px-6 py-24 text-center md:py-32">
+          <h2 className="text-section-title text-ink">Vor dem Winter warten lassen.</h2>
+          <ButtonLink href="#pakete" className="mt-8 w-full md:w-auto md:min-w-60">
+            Mitglied werden
+          </ButtonLink>
+        </section>
       </main>
-      <Footer />
+      <SiteFooter />
     </>
   )
 }
