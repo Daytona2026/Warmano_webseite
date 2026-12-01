@@ -1,14 +1,15 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Manrope } from 'next/font/google'
 import './globals.css'
 import StructuredData from '@/components/StructuredData'
 import CookieBanner from '@/components/CookieBanner'
 import OdooLiveChat from '@/components/OdooLiveChat'
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-manrope',
 })
 
 export const metadata: Metadata = {
@@ -45,7 +46,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#FF4D00',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
 }
@@ -56,16 +57,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="de" className={inter.variable}>
+    <html lang="de" className={manrope.variable}>
       <head>
         {/* Preconnect for third-party domains to reduce latency */}
         <link rel="preconnect" href="https://warmano.odoo.com" />
         <link rel="dns-prefetch" href="https://warmano.odoo.com" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <StructuredData />
       </head>
-      <body className="font-sans antialiased">
+      <body>
         {children}
         <CookieBanner />
         <OdooLiveChat />
