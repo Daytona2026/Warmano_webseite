@@ -176,7 +176,7 @@ export default function AddressAutocomplete({
           onKeyDown={handleKeyDown}
           onFocus={() => suggestions.length > 0 && setShowSuggestions(true)}
           placeholder={placeholder}
-          className={`w-full pl-10 pr-10 py-3 bg-warmano-gray-800/50 border border-warmano-gray-700/50 rounded-xl text-white placeholder-warmano-gray-500 focus:outline-none focus:border-warmano-orange transition-colors ${className}`}
+          className={`w-full pl-10 pr-10 py-3 bg-warmano-gray-800/50 border border-warmano-gray-700/50 rounded-xl text-white placeholder-warmano-gray-500 focus:outline-hidden focus:border-warmano-orange transition-colors ${className}`}
           autoComplete="off"
         />
         {isLoading && (
@@ -196,7 +196,7 @@ export default function AddressAutocomplete({
                 index === selectedIndex ? 'bg-warmano-gray-700' : ''
               }`}
             >
-              <MapPin className="w-5 h-5 text-warmano-orange flex-shrink-0 mt-0.5" />
+              <MapPin className="w-5 h-5 text-warmano-orange shrink-0 mt-0.5" />
               <div>
                 <p className="text-white font-medium">{suggestion.street}</p>
                 <p className="text-sm text-warmano-gray-400">

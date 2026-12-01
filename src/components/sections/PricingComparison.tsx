@@ -28,7 +28,7 @@ export default function PricingComparison() {
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-32 bg-warmano-black overflow-hidden">
       {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-warmano-black via-warmano-gray-900/30 to-warmano-black" />
+      <div className="absolute inset-0 bg-linear-to-b from-warmano-black via-warmano-gray-900/30 to-warmano-black" />
 
       <Container className="relative z-10">
         <motion.div
@@ -47,7 +47,7 @@ export default function PricingComparison() {
           </motion.span>
           <h2 className="text-3xl sm:text-4xl font-bold text-warmano-white mb-4">
             Pakete im{' '}
-            <span className="bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
               Vergleich
             </span>
           </h2>
@@ -85,10 +85,10 @@ export default function PricingComparison() {
                       initial={{ opacity: 0, y: 20 }}
                       animate={isInView ? { opacity: 1, y: 0 } : {}}
                       transition={{ duration: 0.5, delay: 0.4 }}
-                      className="relative bg-gradient-to-br from-warmano-orange/20 to-amber-500/10 rounded-t-2xl py-4 px-2 border-x border-t border-warmano-orange/30"
+                      className="relative bg-linear-to-br from-warmano-orange/20 to-amber-500/10 rounded-t-2xl py-4 px-2 border-x border-t border-warmano-orange/30"
                     >
                       {/* Popular badge */}
-                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 bg-gradient-to-r from-warmano-orange to-amber-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
+                      <div className="absolute -top-3 left-1/2 -translate-x-1/2 inline-flex items-center gap-1 bg-linear-to-r from-warmano-orange to-amber-500 text-white text-xs font-semibold px-3 py-1 rounded-full shadow-lg">
                         <Star className="w-3 h-3 fill-current" />
                         Beliebt
                       </div>

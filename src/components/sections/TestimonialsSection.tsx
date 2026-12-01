@@ -96,7 +96,7 @@ export default function TestimonialsSection() {
   return (
     <section id="testimonials" ref={sectionRef} className="relative py-24 lg:py-32 bg-warmano-black overflow-hidden">
       {/* Background effects */}
-      <div className="absolute inset-0 bg-gradient-to-b from-warmano-black via-warmano-gray-900/30 to-warmano-black" />
+      <div className="absolute inset-0 bg-linear-to-b from-warmano-black via-warmano-gray-900/30 to-warmano-black" />
       <motion.div
         animate={{ scale: [1, 1.1, 1], opacity: [0.05, 0.1, 0.05] }}
         transition={{ duration: 8, repeat: Infinity }}
@@ -165,9 +165,9 @@ export default function TestimonialsSection() {
               className="group relative"
             >
               {/* Card glow on hover */}
-              <div className="absolute -inset-0.5 bg-gradient-to-r from-warmano-orange/0 via-warmano-orange/0 to-amber-500/0 rounded-2xl opacity-0 group-hover:opacity-50 blur-xl transition-opacity duration-500" />
+              <div className="absolute -inset-0.5 bg-linear-to-r from-warmano-orange/0 via-warmano-orange/0 to-amber-500/0 rounded-2xl opacity-0 group-hover:opacity-50 blur-xl transition-opacity duration-500" />
 
-              <div className="relative bg-gradient-to-br from-warmano-gray-800/90 to-warmano-gray-900/95 backdrop-blur-xl rounded-2xl p-6 h-full flex flex-col border border-warmano-gray-700/50 group-hover:border-warmano-orange/30 transition-colors duration-300">
+              <div className="relative bg-linear-to-br from-warmano-gray-800/90 to-warmano-gray-900/95 backdrop-blur-xl rounded-2xl p-6 h-full flex flex-col border border-warmano-gray-700/50 group-hover:border-warmano-orange/30 transition-colors duration-300">
                 {/* Quote icon */}
                 <div className="absolute -top-3 -right-3 w-10 h-10 rounded-xl bg-warmano-orange/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                   <Quote className="w-5 h-5 text-warmano-orange" />
@@ -181,13 +181,13 @@ export default function TestimonialsSection() {
                 </div>
 
                 {/* Text */}
-                <p className="text-warmano-gray-300 text-sm mb-5 flex-grow leading-relaxed">
+                <p className="text-warmano-gray-300 text-sm mb-5 grow leading-relaxed">
                   &quot;{testimonial.text}&quot;
                 </p>
 
                 {/* Author */}
                 <div className="pt-4 border-t border-warmano-gray-700/50 flex items-center gap-3">
-                  <div className={`w-11 h-11 rounded-full bg-gradient-to-br ${testimonial.avatarColor} flex items-center justify-center text-white font-semibold text-sm shadow-lg`}>
+                  <div className={`w-11 h-11 rounded-full bg-linear-to-br ${testimonial.avatarColor} flex items-center justify-center text-white font-semibold text-sm shadow-lg`}>
                     {testimonial.initials}
                   </div>
                   <div>
@@ -215,7 +215,7 @@ export default function TestimonialsSection() {
               {/* Card glow */}
               <div className="absolute inset-0 bg-warmano-orange/10 blur-[80px] rounded-full scale-75" />
 
-              <div className="relative bg-gradient-to-br from-warmano-gray-800/90 to-warmano-gray-900/95 backdrop-blur-xl rounded-2xl p-6 border border-warmano-gray-700/50">
+              <div className="relative bg-linear-to-br from-warmano-gray-800/90 to-warmano-gray-900/95 backdrop-blur-xl rounded-2xl p-6 border border-warmano-gray-700/50">
                 <div className="flex gap-1 mb-4">
                   {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
                     <Star key={i} className="w-5 h-5 fill-yellow-500 text-yellow-500" />
@@ -225,7 +225,7 @@ export default function TestimonialsSection() {
                   &quot;{testimonials[currentIndex].text}&quot;
                 </p>
                 <div className="pt-4 border-t border-warmano-gray-700/50 flex items-center gap-3">
-                  <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${testimonials[currentIndex].avatarColor} flex items-center justify-center text-white font-semibold shadow-lg`}>
+                  <div className={`w-12 h-12 rounded-full bg-linear-to-br ${testimonials[currentIndex].avatarColor} flex items-center justify-center text-white font-semibold shadow-lg`}>
                     {testimonials[currentIndex].initials}
                   </div>
                   <div>

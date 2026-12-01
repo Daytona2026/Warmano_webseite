@@ -17,7 +17,7 @@ export default function CTASection() {
   return (
     <section ref={sectionRef} className="relative py-24 lg:py-32 bg-warmano-black overflow-hidden">
       {/* Background effects */}
-      <div className="absolute inset-0 bg-gradient-to-b from-warmano-black via-warmano-gray-900/30 to-warmano-black" />
+      <div className="absolute inset-0 bg-linear-to-b from-warmano-black via-warmano-gray-900/30 to-warmano-black" />
 
       {/* Animated gradient orbs */}
       <motion.div
@@ -47,15 +47,15 @@ export default function CTASection() {
             className="relative"
           >
             {/* Glow effect */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange rounded-3xl opacity-30 blur-xl animate-pulse" />
+            <div className="absolute -inset-1 bg-linear-to-r from-warmano-orange via-amber-500 to-warmano-orange rounded-3xl opacity-30 blur-xl animate-pulse" />
 
-            <div className="relative bg-gradient-to-br from-warmano-gray-800/90 to-warmano-gray-900/95 backdrop-blur-xl rounded-3xl p-10 sm:p-14 border border-warmano-gray-700/50 text-center overflow-hidden">
+            <div className="relative bg-linear-to-br from-warmano-gray-800/90 to-warmano-gray-900/95 backdrop-blur-xl rounded-3xl p-10 sm:p-14 border border-warmano-gray-700/50 text-center overflow-hidden">
               {/* Decorative gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-warmano-orange/10 via-transparent to-amber-500/10 pointer-events-none" />
+              <div className="absolute inset-0 bg-linear-to-br from-warmano-orange/10 via-transparent to-amber-500/10 pointer-events-none" />
 
               {/* Corner decorations */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-bl from-warmano-orange/20 to-transparent rounded-bl-full" />
-              <div className="absolute bottom-0 left-0 w-24 h-24 bg-gradient-to-tr from-amber-500/20 to-transparent rounded-tr-full" />
+              <div className="absolute top-0 right-0 w-32 h-32 bg-linear-to-bl from-warmano-orange/20 to-transparent rounded-bl-full" />
+              <div className="absolute bottom-0 left-0 w-24 h-24 bg-linear-to-tr from-amber-500/20 to-transparent rounded-tr-full" />
 
               <div className="relative z-10">
                 {/* Badge */}
@@ -79,7 +79,7 @@ export default function CTASection() {
                   className="text-3xl sm:text-4xl lg:text-5xl font-bold text-warmano-white mb-6 leading-tight"
                 >
                   Bereit für{' '}
-                  <span className="bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
+                  <span className="bg-linear-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
                     stressfreie Wartung?
                   </span>
                 </motion.h2>

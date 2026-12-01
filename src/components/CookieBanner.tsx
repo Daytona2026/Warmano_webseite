@@ -83,7 +83,7 @@ export default function CookieBanner() {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: 100 }}
         transition={{ duration: 0.4, ease: [0.25, 0.4, 0.25, 1] }}
-        className="fixed bottom-0 left-0 right-0 z-[100] p-4 sm:p-6"
+        className="fixed bottom-0 left-0 right-0 z-100 p-4 sm:p-6"
       >
         <div className="max-w-4xl mx-auto">
           <div className="bg-warmano-gray-900 border border-warmano-gray-800 rounded-2xl shadow-2xl overflow-hidden">
@@ -91,7 +91,7 @@ export default function CookieBanner() {
             {!showSettings && (
               <div className="p-5 sm:p-6">
                 <div className="flex items-start gap-4">
-                  <div className="hidden sm:flex w-12 h-12 rounded-xl bg-warmano-orange/10 items-center justify-center flex-shrink-0">
+                  <div className="hidden sm:flex w-12 h-12 rounded-xl bg-warmano-orange/10 items-center justify-center shrink-0">
                     <Cookie className="w-6 h-6 text-warmano-orange" />
                   </div>
                   <div className="flex-1">
@@ -153,7 +153,7 @@ export default function CookieBanner() {
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-1">
                         <span className="font-medium text-warmano-white">Notwendige Cookies</span>
-                        <span className="text-xs px-2 py-0.5 bg-warmano-gray-700 text-warmano-gray-400 rounded">
+                        <span className="text-xs px-2 py-0.5 bg-warmano-gray-700 text-warmano-gray-400 rounded-sm">
                           Immer aktiv
                         </span>
                       </div>

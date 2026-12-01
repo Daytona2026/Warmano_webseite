@@ -71,7 +71,7 @@ function FAQItem({
           initial={false}
           animate={{ rotate: isOpen ? 180 : 0 }}
           transition={{ duration: 0.2 }}
-          className={`flex-shrink-0 w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-300 ${
+          className={`shrink-0 w-8 h-8 rounded-xl flex items-center justify-center transition-all duration-300 ${
             isOpen
               ? 'bg-warmano-orange text-white'
               : 'bg-warmano-gray-800/50 text-warmano-gray-500 group-hover:bg-warmano-orange/20 group-hover:text-warmano-orange'
@@ -115,7 +115,7 @@ export default function FAQSection() {
   return (
     <section id="faq" ref={sectionRef} className="relative py-24 lg:py-32 bg-warmano-black overflow-hidden">
       {/* Background effects */}
-      <div className="absolute inset-0 bg-gradient-to-b from-warmano-gray-900/50 via-warmano-black to-warmano-black" />
+      <div className="absolute inset-0 bg-linear-to-b from-warmano-gray-900/50 via-warmano-black to-warmano-black" />
 
       <Container className="relative z-10">
         <motion.div
@@ -135,7 +135,7 @@ export default function FAQSection() {
           </motion.span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-warmano-white mb-4">
             Häufige{' '}
-            <span className="bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
               Fragen
             </span>
           </h2>
@@ -152,9 +152,9 @@ export default function FAQSection() {
             className="relative"
           >
             {/* Glow */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-warmano-orange/10 via-transparent to-warmano-orange/10 rounded-3xl blur-xl opacity-50" />
+            <div className="absolute -inset-1 bg-linear-to-r from-warmano-orange/10 via-transparent to-warmano-orange/10 rounded-3xl blur-xl opacity-50" />
 
-            <div className="relative bg-gradient-to-br from-warmano-gray-800/60 to-warmano-gray-900/80 backdrop-blur-xl rounded-3xl border border-warmano-gray-700/50 divide-y divide-warmano-gray-700/50 px-6 sm:px-8">
+            <div className="relative bg-linear-to-br from-warmano-gray-800/60 to-warmano-gray-900/80 backdrop-blur-xl rounded-3xl border border-warmano-gray-700/50 divide-y divide-warmano-gray-700/50 px-6 sm:px-8">
               {faqs.map((faq, index) => (
                 <FAQItem
                   key={index}

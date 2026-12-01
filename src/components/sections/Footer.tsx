@@ -83,7 +83,7 @@ export default function Footer() {
       <MunichSkyline />
 
       {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-warmano-black via-warmano-black/95 to-warmano-black/80 pointer-events-none" />
+      <div className="absolute inset-0 bg-linear-to-t from-warmano-black via-warmano-black/95 to-warmano-black/80 pointer-events-none" />
 
       <Container className="relative z-10 py-16 lg:py-20">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-12">

@@ -88,7 +88,7 @@ export default function Hero() {
       {/* Animated Gradient Background */}
       <div className="absolute inset-0 bg-warmano-black">
         {/* Base gradient */}
-        <div className="absolute inset-0 bg-gradient-to-br from-warmano-black via-warmano-gray-900 to-warmano-black" />
+        <div className="absolute inset-0 bg-linear-to-br from-warmano-black via-warmano-gray-900 to-warmano-black" />
 
         {/* Animated warm gradient orbs */}
         <motion.div
@@ -169,7 +169,7 @@ export default function Hero() {
                 initial="hidden"
                 animate="visible"
                 variants={textRevealVariants}
-                className="block bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-[length:200%_auto] animate-gradient-shift bg-clip-text text-transparent"
+                className="block bg-linear-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-size-[200%_auto] animate-gradient-shift bg-clip-text text-transparent"
               >
                 Wartung
               </motion.span>
@@ -212,7 +212,7 @@ export default function Hero() {
                   <ArrowRight className="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" />
                 </span>
                 {/* Shimmer effect */}
-                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-white/20 to-transparent" />
               </Button>
               <Button
                 variant="secondary"
@@ -268,10 +268,10 @@ export default function Hero() {
               <motion.div
                 animate={priceInView ? { y: [0, -8, 0] } : {}}
                 transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
-                className="relative bg-gradient-to-br from-warmano-gray-800/80 to-warmano-gray-900/90 backdrop-blur-xl rounded-3xl p-8 border border-warmano-gray-700/50 shadow-glass-lg"
+                className="relative bg-linear-to-br from-warmano-gray-800/80 to-warmano-gray-900/90 backdrop-blur-xl rounded-3xl p-8 border border-warmano-gray-700/50 shadow-glass-lg"
               >
                 {/* Subtle gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-warmano-orange/5 via-transparent to-amber-500/5 pointer-events-none rounded-3xl" />
+                <div className="absolute inset-0 bg-linear-to-br from-warmano-orange/5 via-transparent to-amber-500/5 pointer-events-none rounded-3xl" />
 
                 <div className="relative z-10">
                   {/* Badge */}
@@ -305,7 +305,7 @@ export default function Hero() {
                         key={i}
                         className="flex items-center gap-3 text-warmano-gray-300"
                       >
-                        <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0">
+                        <div className="w-5 h-5 rounded-full bg-green-500/20 flex items-center justify-center shrink-0">
                           <CheckCircle className="w-3 h-3 text-green-400" />
                         </div>
                         <span className="text-sm">{feature}</span>
@@ -363,9 +363,9 @@ export default function Hero() {
           <div className="relative">
             <div className="absolute inset-0 bg-warmano-orange/10 blur-[60px] rounded-full" />
 
-            <div className="relative bg-gradient-to-br from-warmano-gray-800/90 to-warmano-gray-900/95 backdrop-blur-xl border border-warmano-gray-700/50 rounded-2xl p-6 shadow-glass max-w-sm mx-auto overflow-hidden">
+            <div className="relative bg-linear-to-br from-warmano-gray-800/90 to-warmano-gray-900/95 backdrop-blur-xl border border-warmano-gray-700/50 rounded-2xl p-6 shadow-glass max-w-sm mx-auto overflow-hidden">
               {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-warmano-orange/5 via-transparent to-amber-500/5 pointer-events-none" />
+              <div className="absolute inset-0 bg-linear-to-br from-warmano-orange/5 via-transparent to-amber-500/5 pointer-events-none" />
 
               <div className="relative z-10">
                 {/* Rating row */}
@@ -381,7 +381,7 @@ export default function Hero() {
                 {/* Price */}
                 <p className="text-warmano-gray-400 text-sm text-center mb-1">Wartung ab</p>
                 <div className="flex items-baseline justify-center gap-1 mb-5">
-                  <span className="text-5xl font-bold bg-gradient-to-r from-warmano-white to-warmano-gray-200 bg-clip-text text-transparent">
+                  <span className="text-5xl font-bold bg-linear-to-r from-warmano-white to-warmano-gray-200 bg-clip-text text-transparent">
                     249€
                   </span>
                   <span className="text-warmano-gray-500">/Jahr</span>

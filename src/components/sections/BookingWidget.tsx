@@ -157,7 +157,7 @@ export default function BookingWidget() {
   if (isSuccess) {
     return (
       <section id="booking" ref={sectionRef} className="relative py-24 lg:py-32 bg-warmano-black overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-warmano-gray-900/50 via-warmano-black to-warmano-black" />
+        <div className="absolute inset-0 bg-linear-to-b from-warmano-gray-900/50 via-warmano-black to-warmano-black" />
         <motion.div
           animate={{ scale: [1, 1.2, 1], opacity: [0.05, 0.1, 0.05] }}
           transition={{ duration: 10, repeat: Infinity }}
@@ -174,7 +174,7 @@ export default function BookingWidget() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ type: 'spring', stiffness: 200, delay: 0.2 }}
-              className="w-24 h-24 mx-auto mb-8 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/30"
+              className="w-24 h-24 mx-auto mb-8 rounded-full bg-linear-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-500/30"
             >
               <CheckCircle2 className="w-12 h-12 text-white" />
             </motion.div>
@@ -227,7 +227,7 @@ export default function BookingWidget() {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.3 }}
-                  className="flex items-center justify-center gap-3 w-full px-6 py-4 bg-gradient-to-r from-warmano-orange to-amber-500 text-white font-bold rounded-xl shadow-lg shadow-warmano-orange/30 hover:shadow-xl hover:shadow-warmano-orange/40 transition-all"
+                  className="flex items-center justify-center gap-3 w-full px-6 py-4 bg-linear-to-r from-warmano-orange to-amber-500 text-white font-bold rounded-xl shadow-lg shadow-warmano-orange/30 hover:shadow-xl hover:shadow-warmano-orange/40 transition-all"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -242,10 +242,10 @@ export default function BookingWidget() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: signUrl ? 0.5 : 0.3 }}
-              className="mt-6 p-5 bg-gradient-to-br from-blue-500/20 to-indigo-500/10 border border-blue-500/30 rounded-xl"
+              className="mt-6 p-5 bg-linear-to-br from-blue-500/20 to-indigo-500/10 border border-blue-500/30 rounded-xl"
             >
               <div className="flex items-start gap-4">
-                <div className="w-12 h-12 rounded-xl bg-blue-500/30 flex items-center justify-center flex-shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-blue-500/30 flex items-center justify-center shrink-0">
                   <svg className="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
                   </svg>
@@ -309,7 +309,7 @@ export default function BookingWidget() {
   return (
     <section id="booking" ref={sectionRef} className="relative py-24 lg:py-32 bg-warmano-black overflow-hidden">
       {/* Background effects */}
-      <div className="absolute inset-0 bg-gradient-to-b from-warmano-gray-900/50 via-warmano-black to-warmano-black" />
+      <div className="absolute inset-0 bg-linear-to-b from-warmano-gray-900/50 via-warmano-black to-warmano-black" />
       <motion.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.05, 0.1, 0.05] }}
         transition={{ duration: 10, repeat: Infinity }}
@@ -333,7 +333,7 @@ export default function BookingWidget() {
           </motion.span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-warmano-white mb-4">
             Wartung{' '}
-            <span className="bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
               online buchen
             </span>
           </h2>
@@ -355,7 +355,7 @@ export default function BookingWidget() {
               <div className="absolute top-5 left-0 right-0 h-1 bg-warmano-gray-800 rounded-full mx-8" />
               {/* Animated progress line */}
               <motion.div
-                className="absolute top-5 left-0 h-1 bg-gradient-to-r from-warmano-orange to-amber-500 rounded-full mx-8"
+                className="absolute top-5 left-0 h-1 bg-linear-to-r from-warmano-orange to-amber-500 rounded-full mx-8"
                 initial={{ width: '0%' }}
                 animate={{ width: `${((step - 1) / (totalSteps - 1)) * 100}%` }}
                 transition={{ duration: 0.5, ease: 'easeInOut' }}
@@ -411,11 +411,11 @@ export default function BookingWidget() {
             className="relative"
           >
             {/* Glow effect */}
-            <div className="absolute -inset-1 bg-gradient-to-r from-warmano-orange/20 via-amber-500/10 to-warmano-orange/20 rounded-3xl blur-xl opacity-50" />
+            <div className="absolute -inset-1 bg-linear-to-r from-warmano-orange/20 via-amber-500/10 to-warmano-orange/20 rounded-3xl blur-xl opacity-50" />
 
-            <div className="relative bg-gradient-to-br from-warmano-gray-800/80 to-warmano-gray-900/90 backdrop-blur-xl border border-warmano-gray-700/50 rounded-3xl p-6 sm:p-8 overflow-hidden">
+            <div className="relative bg-linear-to-br from-warmano-gray-800/80 to-warmano-gray-900/90 backdrop-blur-xl border border-warmano-gray-700/50 rounded-3xl p-6 sm:p-8 overflow-hidden">
               {/* Subtle gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-warmano-orange/5 via-transparent to-amber-500/5 pointer-events-none rounded-3xl" />
+              <div className="absolute inset-0 bg-linear-to-br from-warmano-orange/5 via-transparent to-amber-500/5 pointer-events-none rounded-3xl" />
 
               <AnimatePresence mode="wait">
                 {/* Step 1: Package Selection */}
@@ -489,13 +489,13 @@ export default function BookingWidget() {
                             {isSelected && (
                               <motion.div
                                 layoutId="package-glow"
-                                className="absolute inset-0 bg-gradient-to-r from-warmano-orange/10 via-amber-500/5 to-transparent"
+                                className="absolute inset-0 bg-linear-to-r from-warmano-orange/10 via-amber-500/5 to-transparent"
                               />
                             )}
 
                             <div className="relative flex items-center justify-between">
                               <div className="flex items-center gap-4">
-                                <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${pkg.color} flex items-center justify-center shadow-lg ${isSelected ? 'scale-110' : ''} transition-transform`}>
+                                <div className={`w-12 h-12 rounded-xl bg-linear-to-br ${pkg.color} flex items-center justify-center shadow-lg ${isSelected ? 'scale-110' : ''} transition-transform`}>
                                   <PkgIcon className="w-6 h-6 text-white" />
                                 </div>
 
@@ -503,7 +503,7 @@ export default function BookingWidget() {
                                   <div className="flex items-center gap-2">
                                     <span className="font-bold text-warmano-white text-lg">{pkg.name}</span>
                                     {pkg.popular && (
-                                      <span className="text-xs bg-gradient-to-r from-warmano-orange to-amber-500 text-white px-2.5 py-1 rounded-full font-semibold shadow-sm">
+                                      <span className="text-xs bg-linear-to-r from-warmano-orange to-amber-500 text-white px-2.5 py-1 rounded-full font-semibold shadow-xs">
                                         Empfohlen
                                       </span>
                                     )}
@@ -604,7 +604,7 @@ export default function BookingWidget() {
                               whileTap={{ scale: 0.97 }}
                               className={`relative px-3 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 flex flex-col items-center gap-1 ${
                                 isSelected
-                                  ? 'bg-gradient-to-r from-warmano-orange to-amber-500 text-white shadow-lg shadow-warmano-orange/30'
+                                  ? 'bg-linear-to-r from-warmano-orange to-amber-500 text-white shadow-lg shadow-warmano-orange/30'
                                   : 'bg-warmano-gray-800/50 text-warmano-gray-300 hover:bg-warmano-gray-700/50 hover:text-white border border-warmano-gray-700/50'
                               }`}
                             >
@@ -653,7 +653,7 @@ export default function BookingWidget() {
                     </div>
 
                     <div className="p-3 bg-warmano-orange/10 border border-warmano-orange/20 rounded-xl mb-6 flex items-center gap-3">
-                      <MapPin className="w-5 h-5 text-warmano-orange flex-shrink-0" />
+                      <MapPin className="w-5 h-5 text-warmano-orange shrink-0" />
                       <p className="text-sm text-warmano-gray-400">
                         <span className="text-warmano-white font-medium">Service-Gebiet:</span> München und Umgebung (50km Radius)
                       </p>
@@ -738,7 +738,7 @@ export default function BookingWidget() {
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="bg-gradient-to-br from-warmano-orange/20 to-amber-500/10 border border-warmano-orange/30 rounded-2xl p-5 mb-6"
+                      className="bg-linear-to-br from-warmano-orange/20 to-amber-500/10 border border-warmano-orange/30 rounded-2xl p-5 mb-6"
                     >
                       <div className="flex items-center gap-2 mb-4">
                         <div className="w-8 h-8 rounded-lg bg-warmano-orange flex items-center justify-center">
@@ -787,15 +787,15 @@ export default function BookingWidget() {
                       <h4 className="font-semibold text-warmano-white text-sm mb-2">Nächste Schritte nach der Buchung:</h4>
                       <ul className="space-y-1.5 text-sm text-warmano-gray-400">
                         <li className="flex items-start gap-2">
-                          <span className="w-5 h-5 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-xs text-blue-400 mt-0.5">1</span>
+                          <span className="w-5 h-5 rounded-full bg-blue-500/20 flex items-center justify-center shrink-0 text-xs text-blue-400 mt-0.5">1</span>
                           Vertrag digital unterschreiben
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="w-5 h-5 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-xs text-blue-400 mt-0.5">2</span>
+                          <span className="w-5 h-5 rounded-full bg-blue-500/20 flex items-center justify-center shrink-0 text-xs text-blue-400 mt-0.5">2</span>
                           Zugangsdaten zum Kundenportal erhalten
                         </li>
                         <li className="flex items-start gap-2">
-                          <span className="w-5 h-5 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-xs text-blue-400 mt-0.5">3</span>
+                          <span className="w-5 h-5 rounded-full bg-blue-500/20 flex items-center justify-center shrink-0 text-xs text-blue-400 mt-0.5">3</span>
                           Wartungstermin im Portal buchen
                         </li>
                       </ul>

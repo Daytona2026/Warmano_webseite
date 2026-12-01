@@ -203,7 +203,7 @@ export default async function BlogPostPage(props: PageProps) {
             </div>
 
             {/* CTA */}
-            <div className="mt-8 p-6 bg-gradient-to-br from-warmano-orange/20 to-amber-500/10 border border-warmano-orange/30 rounded-2xl">
+            <div className="mt-8 p-6 bg-linear-to-br from-warmano-orange/20 to-amber-500/10 border border-warmano-orange/30 rounded-2xl">
               <h3 className="text-xl font-bold text-warmano-white mb-2">
                 Wärmepumpen-Wartung gesucht?
               </h3>

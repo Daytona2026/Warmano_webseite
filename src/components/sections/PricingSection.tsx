@@ -148,7 +148,7 @@ export default function PricingSection() {
   return (
     <section id="pricing" className="relative py-24 lg:py-32 bg-warmano-black overflow-hidden">
       {/* Background effects */}
-      <div className="absolute inset-0 bg-gradient-to-b from-warmano-black via-warmano-gray-900/50 to-warmano-black" />
+      <div className="absolute inset-0 bg-linear-to-b from-warmano-black via-warmano-gray-900/50 to-warmano-black" />
       <motion.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.1, 0.2, 0.1] }}
         transition={{ duration: 10, repeat: Infinity }}
@@ -173,7 +173,7 @@ export default function PricingSection() {
           </motion.span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-warmano-white mb-6 leading-tight">
             Wählen Sie Ihr{' '}
-            <span className="bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
               Wartungspaket
             </span>
           </h2>
@@ -221,7 +221,7 @@ export default function PricingSection() {
                 {duration === '3years' && (
                   <motion.div
                     layoutId="durationBg"
-                    className="absolute inset-0 bg-gradient-to-r from-warmano-orange to-amber-500 rounded-lg"
+                    className="absolute inset-0 bg-linear-to-r from-warmano-orange to-amber-500 rounded-lg"
                     transition={{ type: 'spring', bounce: 0.2, duration: 0.4 }}
                   />
                 )}
@@ -285,7 +285,7 @@ export default function PricingSection() {
               transition={{ duration: 0.3 }}
               className="max-w-2xl mx-auto mb-10"
             >
-              <div className="relative overflow-hidden bg-gradient-to-r from-warmano-orange/20 via-amber-500/20 to-warmano-orange/20 border border-warmano-orange/30 rounded-2xl p-4">
+              <div className="relative overflow-hidden bg-linear-to-r from-warmano-orange/20 via-amber-500/20 to-warmano-orange/20 border border-warmano-orange/30 rounded-2xl p-4">
                 <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxjaXJjbGUgY3g9IjIwIiBjeT0iMjAiIHI9IjEiIGZpbGw9IiNGRjREMDAiIGZpbGwtb3BhY2l0eT0iMC4xIi8+PC9nPjwvc3ZnPg==')] opacity-50" />
                 <div className="relative flex flex-col sm:flex-row items-center justify-center gap-3 text-center">
                   <div className="flex items-center gap-2">
@@ -390,23 +390,23 @@ function PricingCard({
     >
       {/* Glow effect for popular card */}
       {plan.popular && (
-        <div className="absolute -inset-0.5 bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange rounded-3xl opacity-50 blur-lg animate-pulse" />
+        <div className="absolute -inset-0.5 bg-linear-to-r from-warmano-orange via-amber-500 to-warmano-orange rounded-3xl opacity-50 blur-lg animate-pulse" />
       )}
 
       <div
         className={`relative h-full rounded-3xl overflow-hidden cursor-pointer group ${
           plan.popular
-            ? 'bg-gradient-to-br from-warmano-gray-800/90 to-warmano-gray-900/95 border-2 border-warmano-orange/50'
+            ? 'bg-linear-to-br from-warmano-gray-800/90 to-warmano-gray-900/95 border-2 border-warmano-orange/50'
             : 'bg-warmano-gray-900/80 border border-warmano-gray-800 hover:border-warmano-gray-700'
         }`}
         onClick={() => onSelect(plan.name)}
       >
         {/* Glass overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-linear-to-br from-white/5 via-transparent to-transparent pointer-events-none" />
 
         {/* Popular Badge */}
         {plan.popular && (
-          <div className="absolute top-0 left-0 right-0 bg-gradient-to-r from-warmano-orange to-amber-500 py-2 text-center">
+          <div className="absolute top-0 left-0 right-0 bg-linear-to-r from-warmano-orange to-amber-500 py-2 text-center">
             <span className="flex items-center justify-center gap-1.5 text-sm font-semibold text-white">
               <Star className="w-4 h-4 fill-current" />
               Beliebteste Wahl
@@ -441,7 +441,7 @@ function PricingCard({
                   <motion.span
                     className={`text-5xl font-bold ${
                       plan.popular
-                        ? 'bg-gradient-to-r from-warmano-orange to-amber-400 bg-clip-text text-transparent'
+                        ? 'bg-linear-to-r from-warmano-orange to-amber-400 bg-clip-text text-transparent'
                         : 'text-warmano-white'
                     }`}
                   >
@@ -494,7 +494,7 @@ function PricingCard({
                 transition={{ duration: 0.3, delay: 0.4 + index * 0.1 + i * 0.05 }}
                 className="flex items-start gap-3"
               >
-                <div className={`w-5 h-5 rounded-full flex-shrink-0 mt-0.5 flex items-center justify-center ${
+                <div className={`w-5 h-5 rounded-full shrink-0 mt-0.5 flex items-center justify-center ${
                   plan.popular ? 'bg-warmano-orange/20' : 'bg-green-500/20'
                 }`}>
                   <Check className={`w-3 h-3 ${plan.popular ? 'text-warmano-orange' : 'text-green-400'}`} />
@@ -504,7 +504,7 @@ function PricingCard({
             ))}
             {plan.notIncluded.map((feature, i) => (
               <li key={`not-${i}`} className="flex items-start gap-3 opacity-40">
-                <div className="w-5 h-5 rounded-full bg-warmano-gray-800 flex-shrink-0 mt-0.5 flex items-center justify-center">
+                <div className="w-5 h-5 rounded-full bg-warmano-gray-800 shrink-0 mt-0.5 flex items-center justify-center">
                   <X className="w-3 h-3 text-warmano-gray-600" />
                 </div>
                 <span className="text-warmano-gray-400 text-sm">{feature}</span>
@@ -528,7 +528,7 @@ function PricingCard({
               <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
             </span>
             {plan.popular && (
-              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+              <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700 bg-linear-to-r from-transparent via-white/20 to-transparent" />
             )}
           </Button>
         </div>

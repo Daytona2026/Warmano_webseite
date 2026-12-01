@@ -63,13 +63,13 @@ export default function Header() {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="relative bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange overflow-hidden"
+            className="relative bg-linear-to-r from-warmano-orange via-amber-500 to-warmano-orange overflow-hidden"
           >
             {/* Shimmer effect */}
             <motion.div
               animate={{ x: ['-200%', '200%'] }}
               transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut', repeatDelay: 2 }}
-              className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12"
+              className="absolute inset-0 bg-linear-to-r from-transparent via-white/20 to-transparent skew-x-12"
             />
 
             <div className="relative px-4 py-2">

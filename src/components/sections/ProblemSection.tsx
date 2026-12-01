@@ -87,13 +87,13 @@ export default function ProblemSection() {
   const isInView = useInView(sectionRef, { once: true, margin: '-100px' })
 
   return (
-    <section className="relative py-24 lg:py-32 bg-gradient-to-b from-[#F9FAFB] via-white to-[#F9FAFB] overflow-hidden">
+    <section className="relative py-24 lg:py-32 bg-linear-to-b from-[#F9FAFB] via-white to-[#F9FAFB] overflow-hidden">
       {/* Subtle warm accent in background */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-gradient-radial from-warmano-orange/5 via-transparent to-transparent" />
       <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-gradient-radial from-amber-500/5 via-transparent to-transparent" />
 
       {/* Top wave transition */}
-      <div className="absolute top-0 left-0 right-0 -translate-y-[99%]">
+      <div className="absolute top-0 left-0 right-0 translate-y-[-99%]">
         <svg
           viewBox="0 0 1440 120"
           fill="none"
@@ -132,7 +132,7 @@ export default function ProblemSection() {
                 initial={{ scaleX: 0 }}
                 animate={isInView ? { scaleX: 1 } : {}}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="absolute bottom-1 left-0 right-0 h-3 bg-red-200/60 -z-0 origin-left"
+                className="absolute bottom-1 left-0 right-0 h-3 bg-red-200/60 z-0 origin-left"
               />
             </span>
           </h2>
@@ -156,7 +156,7 @@ export default function ProblemSection() {
             >
               <div className={`relative bg-white rounded-2xl p-6 shadow-lg shadow-gray-200/50 border border-gray-100 h-full transition-shadow duration-300 group-hover:shadow-xl group-hover:shadow-gray-300/50`}>
                 {/* Gradient line at top */}
-                <div className={`absolute top-0 left-6 right-6 h-1 bg-gradient-to-r ${problem.color} rounded-full`} />
+                <div className={`absolute top-0 left-6 right-6 h-1 bg-linear-to-r ${problem.color} rounded-full`} />
 
                 {/* Icon */}
                 <motion.div
@@ -185,7 +185,7 @@ export default function ProblemSection() {
           transition={{ duration: 0.6, delay: 0.8 }}
           className="mt-16 text-center"
         >
-          <div className="inline-flex items-center gap-3 bg-gradient-to-r from-warmano-orange/10 to-amber-500/10 border border-warmano-orange/20 rounded-full px-6 py-3">
+          <div className="inline-flex items-center gap-3 bg-linear-to-r from-warmano-orange/10 to-amber-500/10 border border-warmano-orange/20 rounded-full px-6 py-3">
             <div className="w-3 h-3 bg-warmano-orange rounded-full animate-pulse" />
             <p className="text-lg font-semibold text-warmano-gray-900">
               <span className="text-warmano-orange">Mit WARMANO ist das anders.</span>
@@ -196,7 +196,7 @@ export default function ProblemSection() {
       </Container>
 
       {/* Bottom wave transition */}
-      <div className="absolute bottom-0 left-0 right-0 translate-y-[1px]">
+      <div className="absolute bottom-0 left-0 right-0 translate-y-px">
         <svg
           viewBox="0 0 1440 120"
           fill="none"

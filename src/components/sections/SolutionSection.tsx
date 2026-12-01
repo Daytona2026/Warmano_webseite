@@ -92,7 +92,7 @@ export default function SolutionSection() {
   return (
     <section id="services" ref={sectionRef} className="relative py-24 lg:py-32 bg-warmano-black overflow-hidden">
       {/* Background effects */}
-      <div className="absolute inset-0 bg-gradient-to-b from-warmano-black via-warmano-gray-900/50 to-warmano-black" />
+      <div className="absolute inset-0 bg-linear-to-b from-warmano-black via-warmano-gray-900/50 to-warmano-black" />
       <motion.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.05, 0.1, 0.05] }}
         transition={{ duration: 12, repeat: Infinity }}
@@ -117,7 +117,7 @@ export default function SolutionSection() {
           </motion.span>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-warmano-white mb-6 leading-tight">
             So einfach geht{' '}
-            <span className="bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent">
               Wartung heute
             </span>
           </h2>
@@ -146,7 +146,7 @@ export default function SolutionSection() {
                     initial={{ scaleX: 0 }}
                     animate={isInView ? { scaleX: 1 } : {}}
                     transition={{ duration: 0.8, delay: 0.5 + index * 0.2 }}
-                    className="h-0.5 bg-gradient-to-r from-warmano-gray-700 to-warmano-gray-800 origin-left"
+                    className="h-0.5 bg-linear-to-r from-warmano-gray-700 to-warmano-gray-800 origin-left"
                   />
                   <motion.div
                     initial={{ opacity: 0 }}
@@ -162,12 +162,12 @@ export default function SolutionSection() {
               {/* Card */}
               <motion.div
                 whileHover={{ y: -8, transition: { duration: 0.3 } }}
-                className={`relative text-center p-8 rounded-2xl ${step.bgColor} border ${step.borderColor} backdrop-blur-sm transition-all duration-300 group-hover:border-opacity-50`}
+                className={`relative text-center p-8 rounded-2xl ${step.bgColor} border ${step.borderColor} backdrop-blur-xs transition-all duration-300 group-hover:border-opacity-50`}
               >
                 {/* Icon container */}
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 5 }}
-                  className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${step.color} flex items-center justify-center mx-auto mb-6 shadow-lg shadow-black/20 relative`}
+                  className={`w-20 h-20 rounded-2xl bg-linear-to-br ${step.color} flex items-center justify-center mx-auto mb-6 shadow-lg shadow-black/20 relative`}
                 >
                   <step.icon className="w-9 h-9 text-white" />
                   {/* Number badge */}
@@ -200,11 +200,11 @@ export default function SolutionSection() {
           className="relative max-w-4xl mx-auto"
         >
           {/* Glow */}
-          <div className="absolute -inset-1 bg-gradient-to-r from-warmano-orange/20 via-amber-500/10 to-warmano-orange/20 rounded-3xl blur-xl" />
+          <div className="absolute -inset-1 bg-linear-to-r from-warmano-orange/20 via-amber-500/10 to-warmano-orange/20 rounded-3xl blur-xl" />
 
-          <div className="relative bg-gradient-to-br from-warmano-gray-800/80 to-warmano-gray-900/90 backdrop-blur-xl rounded-3xl p-10 border border-warmano-gray-700/50 overflow-hidden">
+          <div className="relative bg-linear-to-br from-warmano-gray-800/80 to-warmano-gray-900/90 backdrop-blur-xl rounded-3xl p-10 border border-warmano-gray-700/50 overflow-hidden">
             {/* Subtle gradient overlay */}
-            <div className="absolute inset-0 bg-gradient-to-br from-warmano-orange/5 via-transparent to-amber-500/5 pointer-events-none" />
+            <div className="absolute inset-0 bg-linear-to-br from-warmano-orange/5 via-transparent to-amber-500/5 pointer-events-none" />
 
             <div className="relative z-10">
               <h3 className="text-2xl font-bold text-warmano-white text-center mb-8">
@@ -222,7 +222,7 @@ export default function SolutionSection() {
                     animate={isInView ? 'visible' : 'hidden'}
                     className="flex items-center gap-3 p-3 rounded-xl bg-warmano-gray-800/30 border border-warmano-gray-700/30 hover:border-green-500/30 hover:bg-green-500/5 transition-all duration-300 group"
                   >
-                    <div className="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 group-hover:bg-green-500/30 transition-colors">
+                    <div className="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center shrink-0 group-hover:bg-green-500/30 transition-colors">
                       <CheckCircle2 className="w-4 h-4 text-green-400" />
                     </div>
                     <span className="text-warmano-gray-300 text-sm font-medium">{benefit}</span>

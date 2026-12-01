@@ -66,8 +66,8 @@ export default function TrustSection() {
   return (
     <section ref={sectionRef} className="relative py-16 bg-warmano-black overflow-hidden">
       {/* Subtle gradient line */}
-      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-warmano-gray-700 to-transparent" />
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-warmano-gray-700 to-transparent" />
+      <div className="absolute top-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-warmano-gray-700 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-linear-to-r from-transparent via-warmano-gray-700 to-transparent" />
 
       <Container>
         {/* Trust Points */}
@@ -107,8 +107,8 @@ export default function TrustSection() {
 
           <div className="relative">
             {/* Fade edges */}
-            <div className="absolute left-0 top-0 bottom-0 w-16 bg-gradient-to-r from-warmano-black to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-16 bg-gradient-to-l from-warmano-black to-transparent z-10 pointer-events-none" />
+            <div className="absolute left-0 top-0 bottom-0 w-16 bg-linear-to-r from-warmano-black to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-16 bg-linear-to-l from-warmano-black to-transparent z-10 pointer-events-none" />
 
             <div className="flex flex-wrap justify-center gap-x-2 gap-y-3 px-8">
               {brands.map((brand, index) => (

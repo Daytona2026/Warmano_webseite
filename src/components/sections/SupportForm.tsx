@@ -105,7 +105,7 @@ export default function SupportForm() {
                   required
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="w-full px-4 py-3 bg-warmano-gray-800 border border-warmano-gray-700 rounded-xl text-white placeholder-warmano-gray-400 focus:outline-none focus:border-warmano-orange transition-colors"
+                  className="w-full px-4 py-3 bg-warmano-gray-800 border border-warmano-gray-700 rounded-xl text-white placeholder-warmano-gray-400 focus:outline-hidden focus:border-warmano-orange transition-colors"
                   placeholder="Ihr Name"
                 />
               </div>
@@ -119,7 +119,7 @@ export default function SupportForm() {
                   required
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="w-full px-4 py-3 bg-warmano-gray-800 border border-warmano-gray-700 rounded-xl text-white placeholder-warmano-gray-400 focus:outline-none focus:border-warmano-orange transition-colors"
+                  className="w-full px-4 py-3 bg-warmano-gray-800 border border-warmano-gray-700 rounded-xl text-white placeholder-warmano-gray-400 focus:outline-hidden focus:border-warmano-orange transition-colors"
                   placeholder="ihre@email.de"
                 />
               </div>
@@ -135,7 +135,7 @@ export default function SupportForm() {
                 required
                 value={formData.subject}
                 onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
-                className="w-full px-4 py-3 bg-warmano-gray-800 border border-warmano-gray-700 rounded-xl text-white placeholder-warmano-gray-400 focus:outline-none focus:border-warmano-orange transition-colors"
+                className="w-full px-4 py-3 bg-warmano-gray-800 border border-warmano-gray-700 rounded-xl text-white placeholder-warmano-gray-400 focus:outline-hidden focus:border-warmano-orange transition-colors"
                 placeholder="Worum geht es?"
               />
             </div>
@@ -148,7 +148,7 @@ export default function SupportForm() {
                 id="support-priority"
                 value={formData.priority}
                 onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
-                className="w-full px-4 py-3 bg-warmano-gray-800 border border-warmano-gray-700 rounded-xl text-white focus:outline-none focus:border-warmano-orange transition-colors"
+                className="w-full px-4 py-3 bg-warmano-gray-800 border border-warmano-gray-700 rounded-xl text-white focus:outline-hidden focus:border-warmano-orange transition-colors"
               >
                 <option value="0">Niedrig - Allgemeine Frage</option>
                 <option value="1">Normal - Standardanfrage</option>
@@ -167,14 +167,14 @@ export default function SupportForm() {
                 rows={5}
                 value={formData.message}
                 onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                className="w-full px-4 py-3 bg-warmano-gray-800 border border-warmano-gray-700 rounded-xl text-white placeholder-warmano-gray-400 focus:outline-none focus:border-warmano-orange transition-colors resize-none"
+                className="w-full px-4 py-3 bg-warmano-gray-800 border border-warmano-gray-700 rounded-xl text-white placeholder-warmano-gray-400 focus:outline-hidden focus:border-warmano-orange transition-colors resize-none"
                 placeholder="Beschreiben Sie Ihr Anliegen..."
               />
             </div>
 
             {error && (
               <div className="flex items-center gap-2 text-red-400 bg-red-400/10 px-4 py-3 rounded-xl">
-                <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                <AlertCircle className="w-5 h-5 shrink-0" />
                 <span>{error}</span>
               </div>
             )}

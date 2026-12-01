@@ -40,7 +40,7 @@ function BlogCard({ post }: { post: BlogPost }) {
       className="group block bg-warmano-gray-800/50 border border-warmano-gray-700/50 rounded-2xl overflow-hidden hover:border-warmano-orange/50 transition-all duration-300 hover:shadow-lg hover:shadow-warmano-orange/10"
     >
       {/* Placeholder for cover image */}
-      <div className="h-48 bg-gradient-to-br from-warmano-orange/20 to-amber-500/10 flex items-center justify-center">
+      <div className="h-48 bg-linear-to-br from-warmano-orange/20 to-amber-500/10 flex items-center justify-center">
         <span className="text-6xl opacity-50">
           {post.name.charAt(0).toUpperCase()}
         </span>
@@ -114,7 +114,7 @@ export default async function BlogPage() {
         <div className="max-w-3xl mb-12">
           <h1 className="text-4xl sm:text-5xl font-bold text-warmano-white mb-4">
             Wärmepumpen{' '}
-            <span className="bg-gradient-to-r from-warmano-orange to-amber-500 bg-clip-text text-transparent">
+            <span className="bg-linear-to-r from-warmano-orange to-amber-500 bg-clip-text text-transparent">
               Blog
             </span>
           </h1>

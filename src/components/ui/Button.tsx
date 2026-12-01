@@ -15,7 +15,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     const baseStyles = `
       inline-flex items-center justify-center font-semibold rounded-xl
       transition-all duration-300 ease-out
-      focus:outline-none focus:ring-2 focus:ring-warmano-orange focus:ring-offset-2 focus:ring-offset-warmano-black
+      focus:outline-hidden focus:ring-2 focus:ring-warmano-orange focus:ring-offset-2 focus:ring-offset-warmano-black
       active:scale-[0.98]
       disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:shadow-none
       relative overflow-hidden
@@ -23,10 +23,10 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const variants = {
       primary: `
-        bg-gradient-to-r from-warmano-orange to-warmano-orange-dark text-white
+        bg-linear-to-r from-warmano-orange to-warmano-orange-dark text-white
         hover:from-warmano-orange-dark hover:to-warmano-orange
         hover:shadow-lg hover:shadow-warmano-orange/30
-        before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent
+        before:absolute before:inset-0 before:bg-linear-to-r before:from-transparent before:via-white/20 before:to-transparent
         before:translate-x-[-200%] hover:before:translate-x-[200%] before:transition-transform before:duration-700
       `,
       secondary: `

@@ -41,7 +41,7 @@ export default function StatsSection() {
   return (
     <section className="py-16 bg-warmano-black relative overflow-hidden">
       {/* Gradient accent */}
-      <div className="absolute inset-0 bg-gradient-to-r from-warmano-orange/5 via-transparent to-warmano-orange/5" />
+      <div className="absolute inset-0 bg-linear-to-r from-warmano-orange/5 via-transparent to-warmano-orange/5" />
 
       <Container className="relative z-10">
         <AnimatedSection className="text-center mb-12">

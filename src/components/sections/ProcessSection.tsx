@@ -47,7 +47,7 @@ export default function ProcessSection() {
   return (
     <section id="process" className="section-padding bg-warmano-black relative overflow-hidden">
       {/* Background Elements */}
-      <div className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-warmano-orange/50 to-transparent" />
+      <div className="absolute bottom-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-warmano-orange/50 to-transparent" />
 
       <Container>
         <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
@@ -66,7 +66,7 @@ export default function ProcessSection() {
         {/* Timeline */}
         <div className="relative">
           {/* Connection Line */}
-          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-gradient-to-r from-warmano-orange via-blue-500 via-green-500 to-purple-500 opacity-20" />
+          <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-0.5 bg-linear-to-r from-warmano-orange via-blue-500 via-green-500 to-purple-500 opacity-20" />
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {phases.map((phase, index) => (
@@ -94,7 +94,7 @@ export default function ProcessSection() {
                         key={pointIndex}
                         className="text-sm text-warmano-gray-400 flex items-start gap-2"
                       >
-                        <span className="w-1.5 h-1.5 bg-warmano-gray-600 rounded-full mt-1.5 flex-shrink-0" />
+                        <span className="w-1.5 h-1.5 bg-warmano-gray-600 rounded-full mt-1.5 shrink-0" />
                         {point}
                       </li>
                     ))}
