@@ -30,7 +30,7 @@ export default function AGBPage() {
               <h2 className="text-xl font-semibold text-warmano-white mb-4">§ 1 Geltungsbereich</h2>
               <p>
                 (1) Diese Allgemeinen Geschäftsbedingungen (AGB) gelten für alle Verträge zwischen der
-                Leibinger Asset Management GmbH, [Straße Hausnummer], [PLZ Ort], handelnd unter
+                Leibinger Asset Management GmbH, Herterichstraße 174, 81476 München, handelnd unter
                 der Marke &bdquo;WARMANO&ldquo; (nachfolgend &bdquo;Anbieter&ldquo;) und dem Kunden über
                 Wartungsdienstleistungen für Wärmepumpen.
               </p>
@@ -170,8 +170,8 @@ export default function AGBPage() {
                   Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.
                 </p>
                 <p className="mt-2">
-                  Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Leibinger Asset Management GmbH, [Straße Hausnummer],
-                  [PLZ Ort], E-Mail: info@warmano.de, Tel: +49 89 99 95 14-133) mittels einer
+                  Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Leibinger Asset Management GmbH, Herterichstraße 174,
+                  81476 München, E-Mail: info@warmano.de, Tel: +49 89 99 95 14-133) mittels einer
                   eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder E-Mail) über Ihren
                   Entschluss, diesen Vertrag zu widerrufen, informieren.
                 </p>

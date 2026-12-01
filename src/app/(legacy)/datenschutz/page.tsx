@@ -176,8 +176,8 @@ export default function DatenschutzPage() {
                 <p className="font-semibold text-warmano-white">WARMANO</p>
                 <p className="text-warmano-orange text-sm">Eine Marke der Leibinger Asset Management GmbH</p>
                 <p className="mt-2">Leibinger Asset Management GmbH</p>
-                <p>[Straße Hausnummer]</p>
-                <p>[PLZ Ort]</p>
+                <p>Herterichstraße 174</p>
+                <p>81476 München</p>
                 <p className="mt-2">Telefon: +49 89 99 95 14-133</p>
                 <p>E-Mail: info@warmano.de</p>
               </div>

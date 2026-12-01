@@ -2,7 +2,9 @@
 // Platzhalter in [ECKIGEN KLAMMERN] bleiben sichtbar, bis sie in TODO.md erledigt sind.
 
 export const COMPANY = 'Leibinger Asset Management GmbH'
-export const COMPANY_ADDRESS = '[Straße Hausnummer], [PLZ Ort]'
+export const COMPANY_STREET = 'Herterichstraße 174'
+export const COMPANY_CITY = '81476 München'
+export const COMPANY_ADDRESS = `${COMPANY_STREET}, ${COMPANY_CITY}`
 
 // Bestehendes Odoo-Kundenportal (bisheriger „Login“-Link im alten Header)
 export const ACCOUNT_URL = 'https://warmano.odoo.com/web/login'

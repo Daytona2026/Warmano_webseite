@@ -5,8 +5,7 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 ## Entscheidungen Inhaber / Produkt
 
 - [x] **Anbieter-Gesellschaft**: Warmano ist eine Marke der *Leibinger Asset Management GmbH* (Footer, Impressum, Datenschutz, AGB, Metadaten, Vertragsvorlage umgestellt).
-- [ ] **Firmendaten Leibinger Asset Management GmbH** eintragen – stehen als Platzhalter in Impressum, Datenschutz, AGB, `vertrag/WARMANO_Wartungsvertrag_Vorlage.html` und `COMPANY_ADDRESS` (`src/lib/site.ts`):
-      [Straße Hausnummer], [PLZ Ort], [Name Geschäftsführung], [Name Verantwortliche/r] (§ 18 MStV), [Amtsgericht], [HRB-Nummer], [USt-IdNr.]
+- [x] **Firmendaten** (Anschrift, Geschäftsführung, HRB, USt-IdNr.) von pista-shk.de übernommen; Impressum im gleichen Aufbau und im neuen Design.
 - [x] Telefonnummer +49 89 99 95 14-133 bleibt für Warmano (bestätigt).
 - [ ] In Odoo: Sign-Vorlage des Wartungsvertrags, Absender und Rechnungsfirma auf Leibinger Asset Management GmbH umstellen (nicht Teil des Repos).
 - [ ] **Konto-Link**: zeigt auf das bestehende Odoo-Login `https://warmano.odoo.com/web/login` (`ACCOUNT_URL`). Bestätigen – oder lieber `/kundenbereich`?
@@ -49,6 +48,6 @@ Fehlen noch alle. Ablage unter `public/images/` – beim nächsten Build werden 
 - [ ] **LCP** mit echtem Hero-Bild neu messen. Aktuell (Lighthouse mobil, ohne Bilder): Performance 94, Accessibility 100, Best Practices 100, SEO 100, LCP 3,0 s. LCP-Element ist derzeit der Text des Cookie-Banners (erscheint nach 1 s) – mit Hero-Foto (`fetchPriority="high"`) sollte das Bild LCP werden. Ziel < 2,0 s.
 - [ ] Mobil bricht die Hero-Unterzeile bei 390 px auf zwei Zeilen um (DESIGN.md: eine Zeile) – kürzen oder akzeptieren.
 - [ ] Protokoll-Handyrahmen nutzt Radius 8 px (`md`), weil DESIGN.md keine größeren Radien erlaubt – ggf. Ausnahme definieren.
-- [ ] Noch im alten Look (`src/app/(legacy)/`): `/buchen` (BookingWidget), `/kundenbereich`, `/blog`, `/impressum`, `/datenschutz`, `/agb`. Schrittweise auf DESIGN.md umstellen; danach `legacy.css`, framer-motion und die alten Sektionen entfernen.
+- [ ] Noch im alten Look (`src/app/(legacy)/`): `/buchen` (BookingWidget), `/kundenbereich`, `/blog`, `/datenschutz`, `/agb`. Schrittweise auf DESIGN.md umstellen; danach `legacy.css`, framer-motion und die alten Sektionen entfernen.
 - [ ] `/kuendigen` gegen das echte Odoo testen (Helpdesk-Ticket wird angelegt?) und im Helpdesk-Team die automatische Eingangsbestätigung per E-Mail aktivieren.
 - [ ] Deployment prüfen: IONOS-Deploy-Workflow und `vercel.json` mit Next 16 / Node-Version testen, bevor gemergt wird.
