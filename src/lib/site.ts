@@ -1,7 +1,8 @@
 // Inhalte und Schalter der neuen Startseite (Texte 1:1 aus docs/PAGE_SPEC.md).
 // Platzhalter in [ECKIGEN KLAMMERN] bleiben sichtbar, bis sie in TODO.md erledigt sind.
 
-export const COMPANY = '[GESELLSCHAFT, Anschrift]'
+export const COMPANY = 'Leibinger Asset Management GmbH'
+export const COMPANY_ADDRESS = '[Straße Hausnummer], [PLZ Ort]'
 
 // Bestehendes Odoo-Kundenportal (bisheriger „Login“-Link im alten Header)
 export const ACCOUNT_URL = 'https://warmano.odoo.com/web/login'

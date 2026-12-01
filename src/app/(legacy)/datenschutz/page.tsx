@@ -6,7 +6,7 @@ import { ArrowLeft } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Datenschutzerklärung | WARMANO',
-  description: 'Datenschutzerklärung - WARMANO ist eine Marke der Bavaria Heizungstechnik GmbH',
+  description: 'Datenschutzerklärung - WARMANO ist eine Marke der Leibinger Asset Management GmbH',
 }
 
 export default function DatenschutzPage() {
@@ -174,10 +174,10 @@ export default function DatenschutzPage() {
               <p>Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:</p>
               <div className="bg-warmano-gray-900/50 rounded-lg p-4 mt-3 space-y-1">
                 <p className="font-semibold text-warmano-white">WARMANO</p>
-                <p className="text-warmano-orange text-sm">Eine Marke der Bavaria Heizungstechnik GmbH</p>
-                <p className="mt-2">Bavaria Heizungstechnik GmbH</p>
-                <p>Habichtstraße 33</p>
-                <p>85716 Unterschleißheim</p>
+                <p className="text-warmano-orange text-sm">Eine Marke der Leibinger Asset Management GmbH</p>
+                <p className="mt-2">Leibinger Asset Management GmbH</p>
+                <p>[Straße Hausnummer]</p>
+                <p>[PLZ Ort]</p>
                 <p className="mt-2">Telefon: +49 89 99 95 14-133</p>
                 <p>E-Mail: info@warmano.de</p>
               </div>

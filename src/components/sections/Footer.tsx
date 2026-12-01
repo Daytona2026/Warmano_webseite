@@ -101,7 +101,7 @@ export default function Footer() {
               </span>
             </motion.a>
             <p className="text-warmano-gray-400 text-xs mb-2">
-              Eine Marke der Bavaria Heizungstechnik GmbH
+              Eine Marke der Leibinger Asset Management GmbH
             </p>
             <p className="text-warmano-gray-400 mb-6 max-w-sm leading-relaxed">
               Professionelle Wärmepumpen-Wartung mit transparenten Preisen, digitalem
@@ -200,7 +200,7 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-warmano-gray-800/50 flex flex-col sm:flex-row justify-between items-center gap-6">
           <p className="text-sm text-warmano-gray-400 flex items-center gap-1.5 flex-wrap">
-            &copy; {new Date().getFullYear()} Bavaria Heizungstechnik GmbH. Made with
+            &copy; {new Date().getFullYear()} Leibinger Asset Management GmbH. Made with
             <Heart className="w-4 h-4 text-red-500 fill-red-500 inline" />
             in München.
           </p>

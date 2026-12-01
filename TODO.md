@@ -4,8 +4,11 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 
 ## Entscheidungen Inhaber / Produkt
 
-- [ ] **Anbieter-Gesellschaft** festlegen → `COMPANY` in `src/lib/site.ts` (Footer: „ein Angebot der [GESELLSCHAFT, Anschrift]“).
-      Achtung, heute widersprüchlich: Impressum nennt *Bavaria Heizungstechnik GmbH*, `src/app/layout.tsx` (authors/publisher) nennt *WARMANO GmbH*. Muss überall identisch sein.
+- [x] **Anbieter-Gesellschaft**: Warmano ist eine Marke der *Leibinger Asset Management GmbH* (Footer, Impressum, Datenschutz, AGB, Metadaten, Vertragsvorlage umgestellt).
+- [ ] **Firmendaten Leibinger Asset Management GmbH** eintragen – stehen als Platzhalter in Impressum, Datenschutz, AGB, `vertrag/WARMANO_Wartungsvertrag_Vorlage.html` und `COMPANY_ADDRESS` (`src/lib/site.ts`):
+      [Straße Hausnummer], [PLZ Ort], [Name Geschäftsführung], [Name Verantwortliche/r] (§ 18 MStV), [Amtsgericht], [HRB-Nummer], [USt-IdNr.]
+- [ ] Telefonnummer +49 89 99 95 14-133 (Impressum, Datenschutz, AGB, Header) gehört bisher zur Bavaria Heizungstechnik – bestätigen, dass sie für Warmano bleibt.
+- [ ] In Odoo: Sign-Vorlage des Wartungsvertrags, Absender und Rechnungsfirma auf Leibinger Asset Management GmbH umstellen (nicht Teil des Repos).
 - [ ] **Konto-Link**: zeigt auf das bestehende Odoo-Login `https://warmano.odoo.com/web/login` (`ACCOUNT_URL`). Bestätigen – oder lieber `/kundenbereich`?
 - [ ] **Monatlich-Toggle** bei den Paketen: weggelassen (PAGE_SPEC: „mit Produkt klären, sonst weglassen“). Die Buchungsstrecke bietet bereits „Monatlich (42 €/Mt.)“ an – klären, ob wirklich monatlich abgerechnet wird.
 - [ ] **„Unsere Empfehlung“** beim Standard-Paket erst durch „Am häufigsten gewählt“ ersetzen, wenn echte Buchungsdaten das belegen.

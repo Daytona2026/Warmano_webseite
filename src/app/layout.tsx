@@ -17,9 +17,9 @@ export const metadata: Metadata = {
   title: 'WARMANO | Professionelle Wärmepumpen-Wartung & Service',
   description: 'Ihr Partner für Wärmepumpen-Wartung in München. Transparente Festpreise, digitales Scheckheft, schnelle Termine. Ab 249€/Jahr als Subscription.',
   keywords: ['Wärmepumpe', 'Wartung', 'Service', 'München', 'Bayern', 'Heizung', 'Subscription', 'Festpreis'],
-  authors: [{ name: 'WARMANO GmbH' }],
+  authors: [{ name: 'Leibinger Asset Management GmbH' }],
   creator: 'WARMANO',
-  publisher: 'WARMANO GmbH',
+  publisher: 'Leibinger Asset Management GmbH',
   robots: 'index, follow',
   openGraph: {
     type: 'website',

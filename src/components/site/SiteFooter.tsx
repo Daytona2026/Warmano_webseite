@@ -1,10 +1,12 @@
 import Link from 'next/link'
-import { COMPANY, FOOTER_LINKS } from '@/lib/site'
+import { COMPANY, COMPANY_ADDRESS, FOOTER_LINKS } from '@/lib/site'
 
 export default function SiteFooter() {
   return (
     <footer className="px-6 py-8 text-center text-fine-print text-pewter">
-      <p>Warmano · ein Angebot der {COMPANY}</p>
+      <p>
+        Warmano · eine Marke der {COMPANY} · {COMPANY_ADDRESS}
+      </p>
       <ul className="mt-2 flex flex-wrap justify-center gap-x-5">
         {FOOTER_LINKS.map((link) => (
           <li key={link.href}>

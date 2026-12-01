@@ -6,7 +6,7 @@ import { ArrowLeft } from 'lucide-react'
 
 export const metadata: Metadata = {
   title: 'Impressum | WARMANO',
-  description: 'Impressum - WARMANO ist eine Marke der Bavaria Heizungstechnik GmbH',
+  description: 'Impressum - WARMANO ist eine Marke der Leibinger Asset Management GmbH',
 }
 
 export default function ImpressumPage() {
@@ -33,11 +33,11 @@ export default function ImpressumPage() {
                   WARMANO
                 </p>
                 <p className="text-warmano-orange text-sm mb-3">
-                  Eine Marke der Bavaria Heizungstechnik GmbH
+                  Eine Marke der Leibinger Asset Management GmbH
                 </p>
-                <p className="font-semibold text-warmano-white">Bavaria Heizungstechnik GmbH</p>
-                <p>Habichtstraße 33</p>
-                <p>85716 Unterschleißheim</p>
+                <p className="font-semibold text-warmano-white">Leibinger Asset Management GmbH</p>
+                <p>[Straße Hausnummer]</p>
+                <p>[PLZ Ort]</p>
                 <p>Deutschland</p>
               </div>
             </section>
@@ -45,7 +45,7 @@ export default function ImpressumPage() {
             <section>
               <h2 className="text-xl font-semibold text-warmano-white mb-4">Vertreten durch</h2>
               <div className="text-warmano-gray-300">
-                <p>Geschäftsführer: Zoran Pozderovic</p>
+                <p>Geschäftsführer: [Name Geschäftsführung]</p>
               </div>
             </section>
 
@@ -55,12 +55,6 @@ export default function ImpressumPage() {
                 <p>Telefon: +49 89 99 95 14-133</p>
                 <p>
                   E-Mail:{' '}
-                  <a href="mailto:info@bavaria-heizungstechnik.de" className="text-warmano-orange hover:underline">
-                    info@bavaria-heizungstechnik.de
-                  </a>
-                </p>
-                <p className="mt-2">
-                  Für WARMANO-Anfragen:{' '}
                   <a href="mailto:info@warmano.de" className="text-warmano-orange hover:underline">
                     info@warmano.de
                   </a>
@@ -71,8 +65,8 @@ export default function ImpressumPage() {
             <section>
               <h2 className="text-xl font-semibold text-warmano-white mb-4">Handelsregister</h2>
               <div className="text-warmano-gray-300 space-y-1">
-                <p>Registergericht: Amtsgericht München</p>
-                <p>Registernummer: HRB 273654</p>
+                <p>Registergericht: [Amtsgericht]</p>
+                <p>Registernummer: [HRB-Nummer]</p>
               </div>
             </section>
 
@@ -80,7 +74,7 @@ export default function ImpressumPage() {
               <h2 className="text-xl font-semibold text-warmano-white mb-4">Umsatzsteuer-ID</h2>
               <div className="text-warmano-gray-300">
                 <p>Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:</p>
-                <p className="font-medium">DE 367 620 726</p>
+                <p className="font-medium">[USt-IdNr.]</p>
               </div>
             </section>
 
@@ -89,10 +83,10 @@ export default function ImpressumPage() {
                 Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
               </h2>
               <div className="text-warmano-gray-300 space-y-1">
-                <p>Zoran Pozderovic</p>
-                <p>Bavaria Heizungstechnik GmbH</p>
-                <p>Habichtstraße 33</p>
-                <p>85716 Unterschleißheim</p>
+                <p>[Name Verantwortliche/r]</p>
+                <p>Leibinger Asset Management GmbH</p>
+                <p>[Straße Hausnummer]</p>
+                <p>[PLZ Ort]</p>
               </div>
             </section>
 
