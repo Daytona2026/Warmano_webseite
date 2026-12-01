@@ -131,16 +131,15 @@ export default function ReferralProgram() {
             >
               Jemanden empfehlen
             </button>
-            <button
-              onClick={() => setActiveTab('stats')}
-              className={`flex-1 py-3 px-4 rounded-xl font-medium transition-colors ${
-                activeTab === 'stats'
-                  ? 'bg-warmano-orange text-white'
-                  : 'bg-warmano-gray-800 text-warmano-gray-400 hover:text-white'
-              }`}
+            {/* Empfehlungsstatistik nur im Kundenportal (mit Login) */}
+            <a
+              href="https://warmano.odoo.com/web/login"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 py-3 px-4 rounded-xl font-medium transition-colors text-center bg-warmano-gray-800 text-warmano-gray-400 hover:text-white"
             >
               Meine Empfehlungen
-            </button>
+            </a>
           </div>
 
           {activeTab === 'refer' && (
