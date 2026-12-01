@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server'
-import { createHelpdeskTicket, getPartnerTickets } from '@/lib/odoo'
+import { createHelpdeskTicket } from '@/lib/odoo'
 
 // Create a support ticket
 export async function POST(request: NextRequest) {
@@ -35,35 +35,6 @@ export async function POST(request: NextRequest) {
         { status: 500 }
       )
     }
-  } catch (error) {
-    console.error('Support API error:', error)
-    return NextResponse.json(
-      { success: false, error: 'Serverfehler' },
-      { status: 500 }
-    )
-  }
-}
-
-// Get tickets for a customer
-export async function GET(request: NextRequest) {
-  try {
-    const { searchParams } = new URL(request.url)
-    const email = searchParams.get('email')
-
-    if (!email) {
-      return NextResponse.json(
-        { success: false, error: 'E-Mail erforderlich' },
-        { status: 400 }
-      )
-    }
-
-    const result = await getPartnerTickets(email)
-
-    return NextResponse.json({
-      success: result.success,
-      tickets: result.tickets || [],
-      error: result.error,
-    })
   } catch (error) {
     console.error('Support API error:', error)
     return NextResponse.json(
