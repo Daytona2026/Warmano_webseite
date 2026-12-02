@@ -9,6 +9,8 @@ type FullBleedSectionProps = {
   alt: string
   tone: 'day' | 'night'
   priority?: boolean
+  // Bildausschnitt auf Mobil (Hochformat), damit das Gerät im Bild bleibt, z. B. '65% center'
+  mobilePosition?: string
   title: React.ReactNode
   titleAs?: 'h1' | 'h2'
   subline: React.ReactNode
@@ -21,6 +23,7 @@ export default function FullBleedSection({
   alt,
   tone,
   priority = false,
+  mobilePosition = 'center',
   title,
   titleAs: Title = 'h2',
   subline,
@@ -38,7 +41,15 @@ export default function FullBleedSection({
         tone === 'day' ? 'bg-placeholder-day text-ink' : 'bg-placeholder-night text-on-dark',
       )}
     >
-      {hasPhoto && <Photo desktop={desktopFile} mobile={mobileFile} alt={alt} priority={priority} />}
+      {hasPhoto && (
+        <Photo
+          desktop={desktopFile}
+          mobile={mobileFile}
+          alt={alt}
+          priority={priority}
+          mobilePosition={mobilePosition}
+        />
+      )}
 
       <div className="relative px-6 pt-[15svh] text-center">
         <Title className="text-hero-title-mobile md:text-hero-title">{title}</Title>
@@ -57,11 +68,13 @@ function Photo({
   mobile,
   alt,
   priority,
+  mobilePosition,
 }: {
   desktop: string
   mobile: string
   alt: string
   priority: boolean
+  mobilePosition: string
 }) {
   const common = {
     alt,
@@ -77,7 +90,12 @@ function Photo({
   return (
     <picture>
       <source media="(min-width: 768px)" srcSet={desktopSrcSet} sizes="100vw" />
-      <img {...mobileProps} alt={alt} className="object-cover" />
+      <img
+        {...mobileProps}
+        alt={alt}
+        style={{ ...mobileProps.style, '--mobile-position': mobilePosition } as React.CSSProperties}
+        className="object-cover [object-position:var(--mobile-position)] md:object-center"
+      />
     </picture>
   )
 }

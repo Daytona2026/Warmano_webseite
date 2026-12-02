@@ -14,9 +14,10 @@ export default function Home() {
       <main>
         <FullBleedSection
           image="hero-day"
-          alt="Wärmepumpe vor einem modernen Einfamilienhaus am Vormittag"
+          alt="Wärmepumpe vor einem Einfamilienhaus, im Hintergrund die Türme der Frauenkirche"
           tone="day"
           priority
+          mobilePosition="68% center"
           titleAs="h1"
           title="Wärmepumpen-Wartung"
           subline="349 € im Jahr · Termin in 3 bis 5 Tagen · Alle Marken"
@@ -32,6 +33,7 @@ export default function Home() {
           image="night-service"
           alt="Wärmepumpe im Schnee vor einem beleuchteten Haus bei Nacht"
           tone="night"
+          mobilePosition="72% center"
           title="Auch nachts erreichbar"
           subline="Notrufservice rund um die Uhr · Exklusiv für Mitglieder"
         >

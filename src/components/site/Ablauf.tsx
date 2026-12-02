@@ -31,7 +31,7 @@ export default function Ablauf() {
           {hasImage(DETAIL_IMAGE) && (
             <Image
               src={`/images/${DETAIL_IMAGE}`}
-              alt="Frisch gereinigte Lamellen und Ventilatorgitter einer Wärmepumpe"
+              alt="Außeneinheit einer Wärmepumpe"
               fill
               sizes="(min-width: 1164px) 1100px, calc(100vw - 48px)"
               className="object-cover"

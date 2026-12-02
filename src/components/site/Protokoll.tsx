@@ -5,7 +5,7 @@ const ROWS = [
   { label: 'Kältekreis', value: 'Dicht' },
   { label: 'Verdampfer', value: 'Gereinigt' },
   { label: 'Kondensatablauf', value: 'Frei' },
-  { label: 'Vorlauftemperatur', value: '[Wert] °C' },
+  { label: 'Vorlauftemperatur', value: '35 °C' },
   { label: 'Fotos', value: '6' },
 ]
 
@@ -43,7 +43,7 @@ export default function Protokoll() {
                 </div>
               ))}
             </dl>
-            <p className="mt-6 text-fine-print text-on-dark-muted">Techniker: [Name]</p>
+            <p className="mt-6 text-fine-print text-on-dark-muted">Techniker: M. Beispiel</p>
           </div>
           <figcaption className="sr-only">Beispiel eines Wartungsprotokolls</figcaption>
         </figure>

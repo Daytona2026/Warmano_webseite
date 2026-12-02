@@ -49,15 +49,15 @@ export const FAQ = [
   {
     question: 'Was kostet der Notrufservice?',
     answer:
-      'Der Notrufservice ist exklusiv für Mitglieder und rund um die Uhr erreichbar. Wir berechnen eine Anfahrtspauschale von 178,50 € pro Einsatz und 169,58 € je Monteur und angefangene Stunde, jeweils inkl. 19 % MwSt. Material kommt nach Verbrauch hinzu.',
+      'Der Notrufservice ist exklusiv für Mitglieder und rund um die Uhr erreichbar. Die Notrufnummer finden Sie in Ihrem Kundenportal. Wir berechnen eine Anfahrtspauschale von 178,50 € pro Einsatz und 169,58 € je Monteur und angefangene Stunde, jeweils inkl. 19 % MwSt. Material kommt nach Verbrauch hinzu.',
   },
   {
     question: 'In welchem Gebiet sind Sie unterwegs?',
-    answer: 'München und Umland: [Landkreise/PLZ-Bereiche].',
+    answer: 'In München und im Umland, im Umkreis von rund 30 km um die Stadt.',
   },
   {
     question: 'Welche Wärmepumpen warten Sie?',
-    answer: 'Luft-Wasser-Wärmepumpen aller gängigen Hersteller. [Sole/Wasser ergänzen, falls angeboten.]',
+    answer: 'Luft-Wasser-Wärmepumpen aller gängigen Hersteller.',
   },
   {
     question: 'Wie kann ich kündigen?',

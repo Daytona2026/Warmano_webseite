@@ -40,6 +40,10 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 
 ## Bilder (docs/IMAGES.md)
 
+- [x] Erste Bilder aus ChatGPT eingebaut (Fassade mit Frauenkirche als Hero, verschneites Haus bei Nacht, Studiofoto als Detail). Quer- und Hochformat nutzen dieselbe Datei, Mobil-Ausschnitt per `mobilePosition`.
+- [ ] Bilder auf mind. 2560 px hochskalieren (aktuell 1448 px breit) und eigene Hochformat-Versionen für Mobil erzeugen.
+
+
 Fehlen noch alle. Ablage unter `public/images/` – beim nächsten Build werden sie automatisch statt der Platzhalterflächen verwendet.
 
 - [ ] `hero-day-desktop.jpg`, `hero-day-mobile.jpg`

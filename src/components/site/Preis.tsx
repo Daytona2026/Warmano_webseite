@@ -32,9 +32,10 @@ export default function Preis() {
         </p>
 
         <div id="notruf" className="mt-16 scroll-mt-20 border-t border-line-soft pt-12">
-          <h3 className="text-card-title text-ink">Notrufservice für Mitglieder</h3>
+          <h3 className="text-card-title text-ink">Exklusiv für Mitglieder: Notrufservice</h3>
           <p className="mt-2 text-body-lg text-graphite">
-            Rund um die Uhr erreichbar, exklusiv für Mitglieder. Ein Einsatz wird nach Aufwand berechnet.
+            Nur Mitglieder erreichen uns rund um die Uhr. Die Notrufnummer finden Sie in Ihrem Kundenportal. Ein Einsatz
+            wird nach Aufwand berechnet.
           </p>
           <dl className="mt-6 divide-y divide-line-soft border-y border-line-soft text-body">
             {[EMERGENCY_SERVICE.callOut, EMERGENCY_SERVICE.hourly].map((item) => (
