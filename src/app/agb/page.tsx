@@ -46,14 +46,16 @@ export default function AGBPage() {
 
       <section>
         <h2>§ 3 Leistungsbeschreibung</h2>
-        <p>(1) Der Umfang der Wartungsleistungen richtet sich nach dem gewählten Paket (Basis, Standard, Premium).</p>
+        <p>
+          (1) Der Umfang der Wartungsleistungen ergibt sich aus der Leistungsbeschreibung des Wartungs-Abos zum
+          Zeitpunkt der Buchung.
+        </p>
         <p>
           (2) Die Wartung umfasst die Prüfung und Instandhaltung der Wärmepumpe nach Herstellervorgaben sowie die
           Erstellung eines digitalen Wartungsprotokolls.
         </p>
         <p>
-          (3) Die genauen Leistungen der einzelnen Pakete sind auf der Website beschrieben und werden
-          Vertragsbestandteil.
+          (3) Die genauen Leistungen des Wartungs-Abos sind auf der Website beschrieben und werden Vertragsbestandteil.
         </p>
         <p>
           (4) Der Anbieter ist berechtigt, die Wartungsleistungen durch qualifizierte Subunternehmer erbringen zu

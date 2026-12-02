@@ -16,7 +16,7 @@ const manrope = Manrope({
 
 const TITLE = 'Wärmepumpen-Wartung in München | Warmano'
 const DESCRIPTION =
-  'Wartungs-Abo für Ihre Wärmepumpe in München und Umland. Ab 249 € im Jahr, Termin in 1 bis 10 Tagen, alle Marken. Mit Protokoll als Nachweis für die Herstellergarantie.'
+  'Wartungs-Abo für Ihre Wärmepumpe in München und Umland. 349 € im Jahr, Termin in 3 bis 5 Tagen, alle Marken. Mit Protokoll als Nachweis für die Herstellergarantie.'
 // og-image.jpg erst einbinden, wenn die Datei existiert (docs/IMAGES.md)
 const OG_IMAGES = hasImage('og-image.jpg')
   ? [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'Warmano Wärmepumpen-Wartung' }]

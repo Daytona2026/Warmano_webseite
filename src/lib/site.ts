@@ -16,49 +16,25 @@ export const SHOW_TEAM_SECTION = false
 // Link „Beispielprotokoll als PDF“ erst mit echtem anonymisiertem PDF
 export const SAMPLE_PROTOCOL_PDF_URL: string | null = null
 
-export const PACKAGE_IDS = ['basis', 'standard', 'premium'] as const
-export type PackageId = (typeof PACKAGE_IDS)[number]
-export const DEFAULT_PACKAGE: PackageId = 'standard'
+// Ein einziges Produkt. Die id „standard“ bleibt, weil Odoo (Sign-Vorlage, Abo-Produkt) darauf mappt.
+export const PACKAGE = {
+  id: 'standard',
+  name: 'Wartungs-Abo',
+  price: 349,
+  services: ['Wartung und Protokoll', 'Termin in 3 bis 5 Tagen', 'Material bis 100 € inklusive'],
+} as const
 
-export function isPackageId(value: string | null | undefined): value is PackageId {
-  return PACKAGE_IDS.includes(value as PackageId)
+// Notrufservice exklusiv für Mitglieder, Konditionen wie bei der Bavaria Heizungstechnik GmbH
+// (bavaria-heizungstechnik.de/notdienst, Stand Dezember 2026). Preise inkl. 19 % MwSt.
+export const EMERGENCY_SERVICE = {
+  callOut: { label: 'Anfahrtspauschale', price: '178,50 €', unit: 'einmalig pro Einsatz', net: '150,00 € netto' },
+  hourly: {
+    label: 'Notdienst-Stundensatz',
+    price: '169,58 €',
+    unit: 'je Monteur und angefangene Stunde',
+    net: '142,50 € netto',
+  },
 }
-
-export type Package = {
-  id: PackageId
-  name: string
-  price: number
-  note?: string
-  services: string[]
-}
-
-export const PACKAGES: Package[] = [
-  {
-    id: 'basis',
-    name: 'Basis',
-    price: 249,
-    services: ['Wartung und Protokoll', 'Termin in 10 Tagen', 'Hotline zu Geschäftszeiten'],
-  },
-  {
-    id: 'standard',
-    name: 'Standard',
-    price: 349,
-    // „Am häufigsten gewählt“ erst mit echten Buchungsdaten
-    note: 'Unsere Empfehlung',
-    services: ['Wartung und Protokoll', 'Termin in 3 bis 5 Tagen', 'Material bis 100 € inklusive'],
-  },
-  {
-    id: 'premium',
-    name: 'Premium',
-    price: 499,
-    services: [
-      'Wartung und Protokoll',
-      'Termin in 1 bis 2 Tagen',
-      '24/7 Notfall-Hotline',
-      'Material bis 250 € und 1 Stunde Arbeitszeit inklusive',
-    ],
-  },
-]
 
 // Sichtbare FAQ der Startseite; die ohne Platzhalter gehen auch in die strukturierten Daten
 export const FAQ = [
@@ -68,8 +44,12 @@ export const FAQ = [
   },
   {
     question: 'Was passiert, wenn bei der Wartung ein Defekt auffällt?',
+    answer: 'Sie erhalten vorab einen Festpreis für die Reparatur. Material bis 100 € ist bereits enthalten.',
+  },
+  {
+    question: 'Was kostet der Notrufservice?',
     answer:
-      'Sie erhalten vorab einen Festpreis für die Reparatur. Je nach Paket ist Material bis 100 € oder 250 € bereits enthalten.',
+      'Der Notrufservice ist exklusiv für Mitglieder und rund um die Uhr erreichbar. Wir berechnen eine Anfahrtspauschale von 178,50 € pro Einsatz und 169,58 € je Monteur und angefangene Stunde, jeweils inkl. 19 % MwSt. Material kommt nach Verbrauch hinzu.',
   },
   {
     question: 'In welchem Gebiet sind Sie unterwegs?',
@@ -88,7 +68,7 @@ export const FAQ = [
 
 export const NAV_LINKS = [
   { label: 'Wartung', href: '/#ablauf' },
-  { label: 'Pakete', href: '/#pakete' },
+  { label: 'Preis', href: '/#preis' },
   { label: 'Notdienst', href: '/#notdienst' },
   { label: 'Konto', href: ACCOUNT_URL },
 ]

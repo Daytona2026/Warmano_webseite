@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ACCOUNT_URL, PACKAGES, type PackageId } from '@/lib/site'
+import { ACCOUNT_URL, PACKAGE } from '@/lib/site'
 import { buttonBase, buttonVariants } from '@/components/site/ButtonLink'
 import { cn } from '@/lib/utils'
 
@@ -18,7 +18,7 @@ const BRANDS = [
   'Andere',
 ]
 
-const STEPS = ['Paket', 'Vertragsdaten', 'Abschluss']
+const STEPS = ['Abo', 'Vertragsdaten', 'Abschluss']
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -31,7 +31,7 @@ function euro(amount: number) {
 
 // Buchungsstrecke (früher BookingWidget). Schnittstelle zu /api/booking unverändert.
 // Erstlaufzeit immer 12 Monate – keine Verträge über 24 Monate (§ 309 Nr. 9 BGB).
-export default function BookingFlow({ initialPackage }: { initialPackage: PackageId }) {
+export default function BookingFlow() {
   const [step, setStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
@@ -39,7 +39,6 @@ export default function BookingFlow({ initialPackage }: { initialPackage: Packag
   const [portalUrl, setPortalUrl] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [form, setForm] = useState({
-    package: initialPackage,
     paymentFrequency: 'yearly' as 'yearly' | 'monthly',
     brand: 'Viessmann',
     plz: '',
@@ -55,7 +54,7 @@ export default function BookingFlow({ initialPackage }: { initialPackage: Packag
   const update = <K extends keyof typeof form>(field: K, value: (typeof form)[K]) =>
     setForm((prev) => ({ ...prev, [field]: value }))
 
-  const selected = PACKAGES.find((p) => p.id === form.package) ?? PACKAGES[1]
+  const selected = PACKAGE
   const monthly = Math.round((selected.price / 12) * 100) / 100
 
   const isStep2Valid =
@@ -90,7 +89,7 @@ export default function BookingFlow({ initialPackage }: { initialPackage: Packag
           street: form.street,
           zipCode: form.plz,
           city: form.city,
-          package: form.package,
+          package: PACKAGE.id,
           contractDuration: '1year',
           paymentFrequency: form.paymentFrequency,
           manufacturer: form.brand,
@@ -114,7 +113,7 @@ export default function BookingFlow({ initialPackage }: { initialPackage: Packag
 
   const summary = (
     <dl className="divide-y divide-line-soft border-y border-line-soft text-body">
-      <SummaryRow label="Paket" value={selected.name} />
+      <SummaryRow label="Abo" value={selected.name} />
       <SummaryRow label="Laufzeit" value="12 Monate" />
       <SummaryRow
         label="Preis"
@@ -182,37 +181,15 @@ export default function BookingFlow({ initialPackage }: { initialPackage: Packag
 
       {step === 1 && (
         <div className="mt-10">
-          <fieldset>
-            <legend className="text-card-title text-ink">Paket</legend>
-            <div className="mt-4 grid gap-4">
-              {PACKAGES.map((pkg) => (
-                <label
-                  key={pkg.id}
-                  className={cn(
-                    'block cursor-pointer rounded-sm border border-line p-6 transition-colors',
-                    'has-checked:border-2 has-checked:border-accent has-checked:p-[23px]',
-                    'has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink',
-                  )}
-                >
-                  <input
-                    type="radio"
-                    name="paket"
-                    value={pkg.id}
-                    checked={form.package === pkg.id}
-                    onChange={() => update('package', pkg.id)}
-                    className="sr-only"
-                  />
-                  <span className="flex items-baseline justify-between gap-4">
-                    <span className="text-card-title text-ink">{pkg.name}</span>
-                    <span className="text-price text-ink">
-                      {pkg.price} €<span className="text-body text-pewter"> / Jahr</span>
-                    </span>
-                  </span>
-                  <span className="mt-2 block text-body text-pewter">{pkg.services.join(' · ')}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
+          <div className="rounded-sm border border-line p-6">
+            <p className="flex items-baseline justify-between gap-4">
+              <span className="text-card-title text-ink">{PACKAGE.name}</span>
+              <span className="text-price text-ink">
+                {PACKAGE.price} €<span className="text-body text-pewter"> / Jahr</span>
+              </span>
+            </p>
+            <p className="mt-2 text-body text-pewter">{PACKAGE.services.join(' · ')}</p>
+          </div>
 
           <fieldset className="mt-10">
             <legend className="text-card-title text-ink">Zahlweise</legend>

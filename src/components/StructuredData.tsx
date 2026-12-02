@@ -1,4 +1,4 @@
-import { COMPANY, COMPANY_CITY, COMPANY_STREET, FAQ, PACKAGES } from '@/lib/site'
+import { COMPANY, COMPANY_CITY, COMPANY_STREET, FAQ, PACKAGE } from '@/lib/site'
 
 // Nur belegbare Angaben: keine Bewertungen, Öffnungszeiten oder Profile, die es nicht gibt
 export default function StructuredData() {
@@ -29,16 +29,12 @@ export default function StructuredData() {
     description: 'Jährliche Wartung mit Protokoll für Wärmepumpen aller gängigen Marken',
     provider: { '@type': 'LocalBusiness', name: 'Warmano' },
     areaServed: { '@type': 'City', name: 'München' },
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: 'Wartungspakete',
-      itemListElement: PACKAGES.map((pkg) => ({
-        '@type': 'Offer',
-        name: `${pkg.name} Wartungspaket`,
-        price: String(pkg.price),
-        priceCurrency: 'EUR',
-        description: pkg.services.join(', '),
-      })),
+    offers: {
+      '@type': 'Offer',
+      name: PACKAGE.name,
+      price: String(PACKAGE.price),
+      priceCurrency: 'EUR',
+      description: PACKAGE.services.join(', '),
     },
   }
 

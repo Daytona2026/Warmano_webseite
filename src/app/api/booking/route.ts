@@ -25,6 +25,14 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Es gibt nur noch ein Produkt (Wartungs-Abo, in Odoo als „standard“ geführt)
+    if (data.package !== 'standard') {
+      return NextResponse.json(
+        { success: false, error: 'Ungültiges Paket' },
+        { status: 400 }
+      )
+    }
+
     // Keine Erstlaufzeit über 24 Monate (§ 309 Nr. 9 BGB): 3-Jahres-Verträge werden nicht mehr angenommen
     if (data.contractDuration !== '1year') {
       return NextResponse.json(

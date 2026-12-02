@@ -115,8 +115,8 @@ export default async function BlogPostPage(props: PageProps) {
 
         <section className="mx-auto mt-16 flex max-w-180 flex-col items-center rounded-sm bg-ash px-6 py-12 text-center">
           <h2 className="text-section-title text-ink">Wärmepumpen-Wartung</h2>
-          <p className="mt-2 text-hero-sub text-graphite">Ab 249 € im Jahr · Termin in 1 bis 10 Tagen · Alle Marken</p>
-          <ButtonLink href="/#pakete" className="mt-6 w-full md:w-auto md:min-w-60">
+          <p className="mt-2 text-hero-sub text-graphite">349 € im Jahr · Termin in 3 bis 5 Tagen · Alle Marken</p>
+          <ButtonLink href="/#preis" className="mt-6 w-full md:w-auto md:min-w-60">
             Mitglied werden
           </ButtonLink>
         </section>

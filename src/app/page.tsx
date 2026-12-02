@@ -3,7 +3,7 @@ import FullBleedSection from '@/components/site/FullBleedSection'
 import ButtonLink from '@/components/site/ButtonLink'
 import Ablauf from '@/components/site/Ablauf'
 import Protokoll from '@/components/site/Protokoll'
-import Pakete from '@/components/site/Pakete'
+import Preis from '@/components/site/Preis'
 import Faq from '@/components/site/Faq'
 import SiteFooter from '@/components/site/SiteFooter'
 
@@ -19,9 +19,9 @@ export default function Home() {
           priority
           titleAs="h1"
           title="Wärmepumpen-Wartung"
-          subline="Ab 249 € im Jahr · Termin in 1 bis 10 Tagen · Alle Marken"
+          subline="349 € im Jahr · Termin in 3 bis 5 Tagen · Alle Marken"
         >
-          <ButtonLink href="#pakete">Mitglied werden</ButtonLink>
+          <ButtonLink href="#preis">Mitglied werden</ButtonLink>
           <ButtonLink href="#ablauf" variant="photo">
             So läuft&apos;s
           </ButtonLink>
@@ -33,16 +33,16 @@ export default function Home() {
           alt="Wärmepumpe im Schnee vor einem beleuchteten Haus bei Nacht"
           tone="night"
           title="Auch nachts erreichbar"
-          subline="24/7 Notfall-Hotline im Premium-Paket · Vor Ort in 1 bis 2 Tagen"
+          subline="Notrufservice rund um die Uhr · Exklusiv für Mitglieder"
         >
-          <ButtonLink href="/?paket=premium#pakete" variant="photo">
-            Premium ansehen
+          <ButtonLink href="#notruf" variant="photo">
+            Preise ansehen
           </ButtonLink>
         </FullBleedSection>
 
         <Ablauf />
         <Protokoll />
-        <Pakete />
+        <Preis />
 
         {/* „Wer zu Ihnen kommt“ fehlt bewusst: erst mit echten Teamfotos (SHOW_TEAM_SECTION) */}
 
@@ -57,7 +57,7 @@ export default function Home() {
 
         <section className="flex flex-col items-center bg-ash px-6 py-24 text-center md:py-32">
           <h2 className="text-section-title text-ink">Vor dem Winter warten lassen.</h2>
-          <ButtonLink href="#pakete" className="mt-8 w-full md:w-auto md:min-w-60">
+          <ButtonLink href="#preis" className="mt-8 w-full md:w-auto md:min-w-60">
             Mitglied werden
           </ButtonLink>
         </section>

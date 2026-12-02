@@ -4,14 +4,16 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 
 ## Entscheidungen Inhaber / Produkt
 
+- [x] **Ein Produkt:** Wartungs-Abo 349 €/Jahr (Umfang wie bisher „Standard“). Basis und Premium entfallen; Buchungs-API nimmt nur noch `standard` an.
+- [x] **Notrufservice exklusiv für Mitglieder**, Preise wie Bavaria Heizungstechnik (bavaria-heizungstechnik.de/notdienst): Anfahrt 178,50 €, 169,58 € je Monteur und angefangene Stunde, inkl. MwSt., Material nach Verbrauch.
+- [ ] Notruf: Wie erhalten Mitglieder die Notrufnummer (Begrüßungsmail, Kundenportal)? Wer fährt den Einsatz? In den AGB einen Abschnitt zum Notrufservice ergänzen.
+- [ ] Odoo: Abo-Produkt und Sign-Vorlage auf das eine Paket „Wartungs-Abo“ anpassen; Basis/Premium deaktivieren.
+
 - [x] **Anbieter-Gesellschaft**: Warmano ist eine Marke der *Leibinger Asset Management GmbH* (Footer, Impressum, Datenschutz, AGB, Metadaten, Vertragsvorlage umgestellt).
 - [x] **Firmendaten** (Anschrift, Geschäftsführung, HRB, USt-IdNr.) von pista-shk.de übernommen; Impressum im gleichen Aufbau und im neuen Design.
 - [x] Telefonnummer +49 89 99 95 14-133 bleibt für Warmano (bestätigt).
 - [ ] In Odoo: Sign-Vorlage des Wartungsvertrags, Absender und Rechnungsfirma auf Leibinger Asset Management GmbH umstellen (nicht Teil des Repos).
 - [ ] **Konto-Link**: zeigt auf das bestehende Odoo-Login `https://warmano.odoo.com/web/login` (`ACCOUNT_URL`). Bestätigen – oder lieber `/kundenbereich`?
-- [ ] **Monatlich-Toggle** bei den Paketen: weggelassen (PAGE_SPEC: „mit Produkt klären, sonst weglassen“). Die Buchungsstrecke bietet bereits „Monatlich (42 €/Mt.)“ an – klären, ob wirklich monatlich abgerechnet wird.
-- [ ] **„Unsere Empfehlung“** beim Standard-Paket erst durch „Am häufigsten gewählt“ ersetzen, wenn echte Buchungsdaten das belegen.
-- [ ] **Premium-Versprechen** „Vor Ort in 1 bis 2 Tagen“ (Notdienst-Sektion, Paket Premium) mit dem Betrieb abgleichen.
 - [ ] **Vom Startseiten-Umbau entfernt**: Empfehlungsprogramm (`ReferralProgram`, `/api/referral`), Support-Formular (`SupportForm`, `/api/support`), Testimonials, Kennzahlen, Vergleichstabelle. APIs und Komponenten liegen noch im Repo. Sollen Empfehlung/Support woanders erreichbar sein (z. B. Kundenbereich) oder entfallen?
 
 ## Recht (Anwalt)
