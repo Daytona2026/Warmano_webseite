@@ -61,6 +61,7 @@ export const EMERGENCY_RULES = [
   'Erst anrufen: Wir klären am Telefon, ob ein Notfall vorliegt, und helfen wenn möglich direkt. Telefonische Hilfe zählt nicht als Einsatz.',
   'Nur für die Wärmepumpe aus Ihrem Vertrag, an der Vertragsadresse, im Umkreis von rund 30 km um München.',
   'Liegt die Ursache außerhalb der Wärmepumpe, etwa beim Stromnetz oder der Hausinstallation, zählt der Einsatz trotzdem.',
+  'Ersatzheizung: Lässt sich ein Ausfall nicht am selben Tag beheben, leihen wir Ihnen kostenlos mobile Heizgeräte, bis die Anlage wieder läuft. Den Strom dafür tragen Sie.',
 ]
 
 // Sichtbare FAQ der Startseite; die ohne Platzhalter gehen auch in die strukturierten Daten
@@ -77,6 +78,11 @@ export const FAQ = [
     question: 'Was kostet der Notrufservice?',
     answer:
       'Der Notrufservice ist exklusiv für Mitglieder und rund um die Uhr erreichbar. Die Notrufnummer finden Sie in Ihrem Kundenportal. Ab Ihrer ersten Wartung ist ein Einsatz je Vertragslaufzeit kostenlos: Anfahrt und erste Stunde übernehmen wir. Danach berechnen wir eine Anfahrtspauschale von 178,50 € pro Einsatz und 169,58 € je Monteur und angefangene Stunde, jeweils inkl. 19 % MwSt. Material kommt nach Verbrauch hinzu.',
+  },
+  {
+    question: 'Was passiert, wenn meine Heizung im Winter länger ausfällt?',
+    answer:
+      'Lässt sich ein Ausfall nicht am selben Tag beheben, etwa weil ein Ersatzteil bestellt werden muss, leihen wir Mitgliedern kostenlos mobile Heizgeräte, bis die Anlage wieder läuft. Wir bringen sie vorbei und holen sie nach der Reparatur wieder ab. Den Strom für die Geräte tragen Sie.',
   },
   {
     question: 'Was ist der Eintrittscheck?',

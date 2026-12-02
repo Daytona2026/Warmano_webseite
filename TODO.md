@@ -7,7 +7,7 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 - [x] Eintrittscheck 130 € inkl. MwSt., separat berechnet (nicht verrechnet), Pflicht bei > 5 Jahre, keine Wartung in 12 Monaten oder bekannten Störungen.
 - [x] Empfehlungsprogramm: 50 € Gutschrift nach erster Wartung des neuen Mitglieds (/empfehlen).
 - [x] Fernüberwachung als „demnächst“, Vormerkung in der Buchung.
-- [ ] **Odoo-Abläufe:** Lead-Beschreibung enthält jetzt „EINTRITTSCHECK ERFORDERLICH“ und „EMPFOHLEN VON“. Team muss (a) den Check terminieren und berechnen, Vertragsbeginn erst danach setzen, (b) die 50 € Gutschrift nach der ersten Wartung buchen, (c) Vormerkungen für die Fernüberwachung sammeln. Am besten als Odoo-Aktivitäten/Tags automatisieren.
+- [ ] **Odoo-Abläufe:** Lead-Beschreibung enthält jetzt „EINTRITTSCHECK ERFORDERLICH“ und „EMPFOHLEN VON“. Team muss (a) den Check terminieren und berechnen, Vertragsbeginn erst danach setzen, (b) die 50 € Gutschrift nach der ersten Wartung buchen, (c) Vormerkungen für die Fernüberwachung sammeln, (d) Ersatzheizung: Bestand an mobilen Heizgeräten (mit Bedienungsanleitung) anlegen, Ausgabe und Rückholung je Einsatz erfassen. Am besten als Odoo-Aktivitäten/Tags automatisieren.
 
 - [x] **Ein Produkt:** Wartungs-Abo 349 €/Jahr (Umfang wie bisher „Standard“). Basis und Premium entfallen; Buchungs-API nimmt nur noch `standard` an.
 - [x] **Notrufservice exklusiv für Mitglieder**, Preise wie Bavaria Heizungstechnik (bavaria-heizungstechnik.de/notdienst): Anfahrt 178,50 €, 169,58 € je Monteur und angefangene Stunde, inkl. MwSt., Material nach Verbrauch.
@@ -25,7 +25,7 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 
 - [ ] **AGB § 3 Abs. 5 Eintrittscheck** (130 €, Laufzeit beginnt erst nach Check ohne wesentliche Mängel, Rücktrittsrecht bei nicht behobenen Mängeln) und **Teilnahmebedingungen Empfehlungsprogramm** (/empfehlen) prüfen lassen.
 
-- [ ] **AGB § 10 Notrufservice** (neu): erster Einsatz kostenlos (Anfahrt + erste Stunde, einmal je 24 Monate, ab erster Wartung), Notfall-Definition, Telefon-Triage, Einsatz zählt auch bei Ursache außerhalb der Wärmepumpe. Prüfen lassen, v. a. Abs. 7 und die Werbeaussage „Erster Einsatz kostenlos“.
+- [ ] **AGB § 10 Notrufservice** (neu): erster Einsatz kostenlos (Anfahrt + erste Stunde, einmal je 24 Monate, ab erster Wartung), Notfall-Definition, Telefon-Triage, Einsatz zählt auch bei Ursache außerhalb der Wärmepumpe. Prüfen lassen, v. a. Abs. 7 und die Werbeaussage „Erster Einsatz kostenlos“. Neu: Abs. 8 Ersatzheizung (Leihgeräte kostenlos, Strom trägt Kunde, „im Rahmen der verfügbaren Geräte“, Haftung bei unsachgemäßer Nutzung).
 
 - [ ] **Laufzeitmodell neu:** feste Laufzeit 24 Monate mit zwei Wartungen, keine automatische Verlängerung; Verlängerung um weitere 24 Monate nur durch ausdrückliche Zustimmung des Kunden (AGB § 4). Formulierung prüfen lassen. Offen: Preise bei Verlängerung.
 - [ ] Odoo: Sign-Vorlage und Abo-Produkt auf 24 Monate und das eine Paket umstellen (Website sendet jetzt `contractDuration: '2years'`, `package: 'standard'`).

@@ -219,6 +219,15 @@ export default function AGBPage() {
           Eingriffen Dritter oder bei Schäden an der Hausinstallation, gilt ein Einsatz vor Ort dennoch als erbracht;
           ein noch offener kostenloser Einsatz nach Abs. 5 wird damit verbraucht.
         </p>
+        <p>
+          (8) Ersatzheizung: Fällt die Heizung der im Vertrag genannten Wärmepumpe aus und kann der Ausfall nicht am Tag
+          des Einsatzes behoben werden, etwa weil Ersatzteile beschafft werden müssen, überlässt der Anbieter dem Kunden
+          ab Durchführung der ersten Wartung leihweise und unentgeltlich mobile elektrische Heizgeräte im Rahmen der
+          verfügbaren Geräte. Der Anbieter liefert die Geräte an die Vertragsadresse und holt sie nach der Reparatur
+          wieder ab. Die Stromkosten trägt der Kunde. Der Kunde nutzt die Geräte nach der beigefügten
+          Bedienungsanleitung und haftet für Schäden durch unsachgemäße Nutzung. Die Ersatzheizung dient der
+          Überbrückung; ein Anspruch auf Beheizung aller Räume besteht nicht.
+        </p>
       </section>
 
       <section>
