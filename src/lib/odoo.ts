@@ -55,7 +55,8 @@ export interface BookingData {
   city: string
   // Booking details
   package: 'basis' | 'standard' | 'premium'
-  contractDuration: '1year' | '3years'
+  // Feste Laufzeit 24 Monate (Maximum nach § 309 Nr. 9 a BGB), keine automatische Verlängerung
+  contractDuration: '2years'
   paymentFrequency: 'yearly' | 'monthly'
   // Heat pump info
   manufacturer: string
@@ -332,8 +333,7 @@ export async function createLead(data: BookingData): Promise<number> {
   }
 
   const durationNames = {
-    '1year': '1 Jahr',
-    '3years': '3 Jahre (1. Jahr gratis)',
+    '2years': '24 Monate (endet ohne aktive Verlängerung)',
   }
 
   const paymentNames = {
@@ -939,7 +939,8 @@ export async function createSubscription(data: {
   partnerId: number
   productId: number
   packageName: string
-  contractDuration: '1year' | '3years'
+  // Feste Laufzeit 24 Monate (Maximum nach § 309 Nr. 9 a BGB), keine automatische Verlängerung
+  contractDuration: '2years'
 }): Promise<{
   success: boolean
   subscriptionId?: number
@@ -949,7 +950,7 @@ export async function createSubscription(data: {
     // Calculate end date based on duration
     const startDate = new Date()
     const endDate = new Date()
-    endDate.setFullYear(endDate.getFullYear() + (data.contractDuration === '3years' ? 3 : 1))
+    endDate.setFullYear(endDate.getFullYear() + 2)
 
     const subscriptionId = await execute('sale.subscription', 'create', [
       {
@@ -1057,12 +1058,12 @@ export async function processBookingWithSign(data: BookingData): Promise<{
 
     // 5. Get package details
     const packagePrices = {
-      basis: { name: 'Basis', price: 249, price3y: 498 },
-      standard: { name: 'Standard', price: 349, price3y: 698 },
-      premium: { name: 'Premium', price: 499, price3y: 998 },
+      basis: { name: 'Basis', price: 249 },
+      standard: { name: 'Standard', price: 349 },
+      premium: { name: 'Premium', price: 499 },
     }
     const pkg = packagePrices[data.package]
-    const price = data.contractDuration === '3years' ? pkg.price3y : pkg.price
+    const price = pkg.price
 
     // 6. Create Sign request
     const signResult = await createSignRequest({
@@ -1290,7 +1291,8 @@ export async function createSubscriptionOrder(data: {
   partnerId: number
   packageName: string
   packagePrice: number
-  contractDuration: '1year' | '3years'
+  // Feste Laufzeit 24 Monate (Maximum nach § 309 Nr. 9 a BGB), keine automatische Verlängerung
+  contractDuration: '2years'
   paymentFrequency: 'yearly' | 'monthly'
 }): Promise<{
   success: boolean
@@ -1331,12 +1333,9 @@ export async function createSubscriptionOrder(data: {
       ]) as number
     }
 
-    // 2. Calculate pricing based on contract duration
-    let unitPrice = data.packagePrice
-    const contractYears = data.contractDuration === '3years' ? 3 : 1
-    if (data.contractDuration === '3years') {
-      unitPrice = (data.packagePrice * 2) / 3
-    }
+    // 2. Pricing: Jahrespreis des Pakets
+    const unitPrice = data.packagePrice
+    const contractYears = 2
 
     // 3. Find or create a subscription plan/template
     let planId: number | null = null
@@ -1369,7 +1368,7 @@ export async function createSubscriptionOrder(data: {
       partner_id: data.partnerId,
       is_subscription: true,
       client_order_ref: `WARMANO ${data.packageName} - ${contractYears} Jahr(e)`,
-      note: `WARMANO Wartungsvertrag\nPaket: ${data.packageName}\nLaufzeit: ${contractYears} Jahr(e)${data.contractDuration === '3years' ? ' (1. Jahr gratis)' : ''}\nZahlweise: ${planName}`,
+      note: `WARMANO Wartungsvertrag\nPaket: ${data.packageName}\nLaufzeit: ${contractYears} Jahr(e)\nZahlweise: ${planName}`,
     }
 
     // Add plan if found

@@ -1,215 +1,159 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+
+/*
+  Warmano Designsystem – Tokens 1:1 aus DESIGN.md.
+  Warmano Glut (accent) ist die einzige Buntfarbe: nur Primär-Buttons
+  und Rahmen des ausgewählten Pakets.
+*/
+@theme {
+  --color-accent: #c2410c;
+  --color-accent-hover: #9a3412;
+  --color-on-accent: #ffffff;
+  --color-ink: #171a20;
+  --color-graphite: #393c41;
+  --color-pewter: #5c5e62;
+  --color-fog: #8e8e8e;
+  --color-line: #d0d1d2;
+  --color-line-soft: #eeeeee;
+  --color-canvas: #ffffff;
+  --color-ash: #f4f4f4;
+  --color-carbon: #171a20;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: #d0d1d2;
+  --color-glass: rgba(255, 255, 255, 0.75);
+  --color-button-on-photo: rgba(244, 244, 244, 0.65);
+
+  /* Bild-Platzhalter aus docs/IMAGES.md */
+  --color-placeholder-day: #dfe5ea;
+  --color-placeholder-night: #1d2330;
+  --color-placeholder-detail: #e9e7e2;
+
+  --font-sans: var(--font-manrope), system-ui, -apple-system, Arial, sans-serif;
+
+  --text-hero-title: 40px;
+  --text-hero-title--line-height: 1.2;
+  --text-hero-title--letter-spacing: -0.5px;
+  --text-hero-title--font-weight: 500;
+  --text-hero-title-mobile: 32px;
+  --text-hero-title-mobile--line-height: 1.2;
+  --text-hero-title-mobile--letter-spacing: -0.5px;
+  --text-hero-title-mobile--font-weight: 500;
+  --text-hero-sub: 14px;
+  --text-hero-sub--line-height: 1.43;
+  --text-section-title: 32px;
+  --text-section-title--line-height: 1.25;
+  --text-section-title--letter-spacing: -0.3px;
+  --text-section-title--font-weight: 500;
+  --text-card-title: 17px;
+  --text-card-title--line-height: 1.4;
+  --text-card-title--font-weight: 600;
+  --text-price: 28px;
+  --text-price--line-height: 1.2;
+  --text-price--font-weight: 500;
+  --text-body: 14px;
+  --text-body--line-height: 1.5;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 1.6;
+  --text-nav: 14px;
+  --text-nav--line-height: 1;
+  --text-nav--font-weight: 500;
+  --text-button: 14px;
+  --text-button--line-height: 1;
+  --text-button--font-weight: 500;
+  --text-fine-print: 12px;
+  --text-fine-print--line-height: 1.4;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+
+  --container-content: 1100px;
+
+  --ease-warmano: cubic-bezier(0.5, 0, 0, 0.75);
+  --default-transition-duration: 330ms;
+  --default-transition-timing-function: cubic-bezier(0.5, 0, 0, 0.75);
+}
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   body {
-    @apply bg-warmano-black text-warmano-white;
+    @apply bg-canvas font-sans text-body text-graphite;
   }
 
-  ::selection {
-    @apply bg-warmano-orange text-warmano-white;
-  }
-
-  /* Improved focus states for accessibility */
   :focus-visible {
-    @apply outline-none ring-2 ring-warmano-orange ring-offset-2 ring-offset-warmano-black;
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
   }
 }
 
+/* Fließtext aus Odoo (Blog) und Rechtstexte: nur Elemente, keine Klassen nötig */
 @layer components {
-  .btn-primary {
-    @apply inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-white
-           bg-warmano-orange rounded-xl transition-all duration-300
-           hover:bg-warmano-orange-dark hover:shadow-lg hover:shadow-warmano-orange/25
-           focus:outline-none focus:ring-2 focus:ring-warmano-orange focus:ring-offset-2 focus:ring-offset-warmano-black
-           active:scale-[0.98];
+  .prose-warmano {
+    @apply text-body-lg text-graphite;
   }
-
-  .btn-secondary {
-    @apply inline-flex items-center justify-center px-6 py-3 text-base font-semibold text-warmano-white
-           bg-transparent border-2 border-warmano-gray-600 rounded-xl transition-all duration-300
-           hover:border-warmano-orange hover:text-warmano-orange
-           focus:outline-none focus:ring-2 focus:ring-warmano-orange focus:ring-offset-2 focus:ring-offset-warmano-black
-           active:scale-[0.98];
+  .prose-warmano > * + *,
+  .prose-warmano section > * + * {
+    margin-top: 1rem;
   }
-
-  .btn-ghost {
-    @apply inline-flex items-center justify-center px-4 py-2 text-sm font-medium text-warmano-gray-300
-           bg-transparent rounded-lg transition-all duration-300
-           hover:text-warmano-orange hover:bg-warmano-gray-900
-           focus:outline-none focus:ring-2 focus:ring-warmano-orange/50;
+  .prose-warmano h2 {
+    @apply mt-12 text-[24px] leading-tight font-medium tracking-[-0.3px] text-ink;
   }
-
-  .section-padding {
-    @apply px-4 py-20 sm:px-6 sm:py-24 lg:px-8 lg:py-32;
+  .prose-warmano h3 {
+    @apply mt-8 text-card-title text-ink;
   }
-
-  .container-custom {
-    @apply mx-auto max-w-7xl;
+  .prose-warmano h4 {
+    @apply mt-6 font-medium text-ink;
   }
-
-  .heading-1 {
-    @apply text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl;
+  .prose-warmano :is(h2, h3, h4) + * {
+    margin-top: 0.5rem;
   }
-
-  .heading-2 {
-    @apply text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl;
+  .prose-warmano a {
+    @apply text-ink underline underline-offset-4;
   }
-
-  .heading-3 {
-    @apply text-2xl font-bold tracking-tight sm:text-3xl;
+  .prose-warmano strong {
+    @apply font-semibold text-ink;
   }
-
-  .text-gradient {
-    @apply bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-clip-text text-transparent;
+  .prose-warmano ul {
+    @apply list-disc pl-6;
   }
-
-  .text-gradient-animated {
-    @apply bg-gradient-to-r from-warmano-orange via-amber-500 to-warmano-orange-light bg-[length:200%_auto] animate-gradient-shift bg-clip-text text-transparent;
+  .prose-warmano ol {
+    @apply list-decimal pl-6;
   }
-
-  .card {
-    @apply bg-warmano-gray-900 rounded-2xl border border-warmano-gray-800 p-6 transition-all duration-300
-           hover:border-warmano-gray-700 hover:shadow-xl hover:shadow-black/20;
+  .prose-warmano li + li {
+    margin-top: 0.375rem;
   }
-
-  .card-highlight {
-    @apply bg-warmano-gray-900 rounded-2xl border-2 border-warmano-orange p-6 relative overflow-hidden
-           shadow-xl shadow-warmano-orange/10;
+  .prose-warmano blockquote {
+    @apply border-l-2 border-line pl-4;
   }
-
-  .card-glass {
-    @apply bg-gradient-to-br from-warmano-gray-800/80 to-warmano-gray-900/90 backdrop-blur-xl
-           rounded-2xl border border-warmano-gray-700/50 shadow-glass;
+  .prose-warmano img {
+    @apply h-auto max-w-full rounded-md;
   }
-
-  .glass {
-    @apply bg-warmano-gray-900/80 backdrop-blur-xl border border-warmano-gray-800;
+  .prose-warmano code {
+    @apply rounded-sm bg-ash px-1 text-[0.9em];
   }
-
-  .input-field {
-    @apply w-full px-4 py-3 bg-warmano-gray-900 border border-warmano-gray-700 rounded-xl
-           text-warmano-white placeholder-warmano-gray-500
-           focus:outline-none focus:ring-2 focus:ring-warmano-orange focus:border-transparent
-           transition-all duration-200;
+  .prose-warmano table {
+    @apply w-full text-body;
   }
-
-  /* Glow effects */
-  .glow {
-    @apply shadow-glow-orange;
-  }
-
-  .glow-hover {
-    @apply hover:shadow-glow-orange transition-shadow duration-300;
-  }
-}
-
-@layer utilities {
-  .animate-delay-100 {
-    animation-delay: 100ms;
-  }
-  .animate-delay-200 {
-    animation-delay: 200ms;
-  }
-  .animate-delay-300 {
-    animation-delay: 300ms;
-  }
-  .animate-delay-400 {
-    animation-delay: 400ms;
-  }
-  .animate-delay-500 {
-    animation-delay: 500ms;
-  }
-
-  .text-balance {
-    text-wrap: balance;
-  }
-
-  .gradient-blur {
-    filter: blur(100px);
-  }
-
-  /* Animation performance optimization */
-  .will-change-transform {
-    will-change: transform;
-  }
-
-  .will-change-opacity {
-    will-change: opacity;
-  }
-
-  /* Noise texture overlay for premium feel */
-  .noise {
-    position: relative;
-  }
-
-  .noise::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    opacity: 0.02;
-    pointer-events: none;
-    z-index: 1;
-  }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: #0A0A0A;
-}
-
-::-webkit-scrollbar-thumb {
-  background: linear-gradient(to bottom, #3A3A3A, #2A2A2A);
-  border-radius: 5px;
-  border: 2px solid #0A0A0A;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(to bottom, #4A4A4A, #3A3A3A);
-}
-
-/* Firefox scrollbar */
-* {
-  scrollbar-width: thin;
-  scrollbar-color: #3A3A3A #0A0A0A;
-}
-
-/* Page transition */
-@keyframes pageLoad {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-main {
-  animation: pageLoad 0.5s ease-out;
-}
-
-/* Improved link hover effect */
-a {
-  @apply transition-colors duration-200;
-}
-
-/* Responsive typography scale */
-@media (min-width: 1536px) {
-  html {
-    font-size: 18px;
+  .prose-warmano th,
+  .prose-warmano td {
+    @apply border-b border-line-soft py-2 pr-4 text-left align-top;
   }
 }

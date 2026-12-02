@@ -1,30 +1,20 @@
 import { MetadataRoute } from 'next'
 
+const PAGES: Array<{ path: string; priority: number; changeFrequency: 'weekly' | 'monthly' | 'yearly' }> = [
+  { path: '', priority: 1, changeFrequency: 'weekly' },
+  { path: '/buchen', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/blog', priority: 0.6, changeFrequency: 'weekly' },
+  { path: '/kuendigen', priority: 0.3, changeFrequency: 'yearly' },
+  { path: '/impressum', priority: 0.2, changeFrequency: 'yearly' },
+  { path: '/datenschutz', priority: 0.2, changeFrequency: 'yearly' },
+  { path: '/agb', priority: 0.2, changeFrequency: 'yearly' },
+]
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    {
-      url: 'https://warmano.de',
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 1,
-    },
-    {
-      url: 'https://warmano.de/preise',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://warmano.de/leistungen',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.8,
-    },
-    {
-      url: 'https://warmano.de/kontakt',
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-  ]
+  return PAGES.map((page) => ({
+    url: `https://warmano.de${page.path}`,
+    lastModified: new Date(),
+    changeFrequency: page.changeFrequency,
+    priority: page.priority,
+  }))
 }

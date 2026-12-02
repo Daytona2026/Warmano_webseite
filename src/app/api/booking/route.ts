@@ -25,6 +25,22 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Es gibt nur noch ein Produkt (Wartungs-Abo, in Odoo als „standard“ geführt)
+    if (data.package !== 'standard') {
+      return NextResponse.json(
+        { success: false, error: 'Ungültiges Paket' },
+        { status: 400 }
+      )
+    }
+
+    // Feste Laufzeit 24 Monate (§ 309 Nr. 9 a BGB), Verlängerung nur durch aktive Bestätigung
+    if (data.contractDuration !== '2years') {
+      return NextResponse.json(
+        { success: false, error: 'Ungültige Vertragslaufzeit' },
+        { status: 400 }
+      )
+    }
+
     // Process the booking in Odoo with Sign integration
     const result = await processBookingWithSign(data)
 

@@ -1,51 +1,52 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Manrope } from 'next/font/google'
 import './globals.css'
 import StructuredData from '@/components/StructuredData'
 import CookieBanner from '@/components/CookieBanner'
 import OdooLiveChat from '@/components/OdooLiveChat'
+import { hasImage } from '@/lib/images'
+import { COMPANY } from '@/lib/site'
 
-const inter = Inter({
+const manrope = Manrope({
   subsets: ['latin'],
+  weight: ['400', '500', '600'],
   display: 'swap',
-  variable: '--font-inter',
+  variable: '--font-manrope',
 })
+
+const TITLE = 'Wärmepumpen-Wartung in München | Warmano'
+const DESCRIPTION =
+  'Wartungs-Abo für Ihre Wärmepumpe in München und Umland. 349 € im Jahr, Termin in 3 bis 5 Tagen, alle Marken. Mit Protokoll als Nachweis für die Herstellergarantie.'
+// og-image.jpg erst einbinden, wenn die Datei existiert (docs/IMAGES.md)
+const OG_IMAGES = hasImage('og-image.jpg')
+  ? [{ url: '/images/og-image.jpg', width: 1200, height: 630, alt: 'Warmano Wärmepumpen-Wartung' }]
+  : undefined
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://warmano.de'),
-  title: 'WARMANO | Professionelle Wärmepumpen-Wartung & Service',
-  description: 'Ihr Partner für Wärmepumpen-Wartung in München. Transparente Festpreise, digitales Scheckheft, schnelle Termine. Ab 249€/Jahr als Subscription.',
-  keywords: ['Wärmepumpe', 'Wartung', 'Service', 'München', 'Bayern', 'Heizung', 'Subscription', 'Festpreis'],
-  authors: [{ name: 'WARMANO GmbH' }],
-  creator: 'WARMANO',
-  publisher: 'WARMANO GmbH',
+  title: TITLE,
+  description: DESCRIPTION,
+  authors: [{ name: COMPANY }],
+  publisher: COMPANY,
   robots: 'index, follow',
   openGraph: {
     type: 'website',
     locale: 'de_DE',
     url: 'https://warmano.de',
-    siteName: 'WARMANO',
-    title: 'WARMANO | Professionelle Wärmepumpen-Wartung & Service',
-    description: 'Ihr Partner für Wärmepumpen-Wartung in München. Transparente Festpreise, digitales Scheckheft, schnelle Termine.',
-    images: [
-      {
-        url: '/og-image.jpg',
-        width: 1200,
-        height: 630,
-        alt: 'WARMANO - Wärmepumpen-Wartung & Service',
-      },
-    ],
+    siteName: 'Warmano',
+    title: TITLE,
+    description: DESCRIPTION,
+    images: OG_IMAGES,
   },
   twitter: {
-    card: 'summary_large_image',
-    title: 'WARMANO | Professionelle Wärmepumpen-Wartung & Service',
-    description: 'Ihr Partner für Wärmepumpen-Wartung in München. Transparente Festpreise, digitales Scheckheft, schnelle Termine.',
-    images: ['/og-image.jpg'],
+    card: OG_IMAGES ? 'summary_large_image' : 'summary',
+    title: TITLE,
+    description: DESCRIPTION,
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#FF4D00',
+  themeColor: '#FFFFFF',
   width: 'device-width',
   initialScale: 1,
 }
@@ -56,16 +57,14 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="de" className={inter.variable}>
+    <html lang="de" className={manrope.variable}>
       <head>
         {/* Preconnect for third-party domains to reduce latency */}
         <link rel="preconnect" href="https://warmano.odoo.com" />
         <link rel="dns-prefetch" href="https://warmano.odoo.com" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <StructuredData />
       </head>
-      <body className="font-sans antialiased">
+      <body>
         {children}
         <CookieBanner />
         <OdooLiveChat />
