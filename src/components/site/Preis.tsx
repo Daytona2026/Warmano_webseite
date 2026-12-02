@@ -49,6 +49,14 @@ export default function Preis() {
             </p>
           </div>
 
+          <div className="mt-3 rounded-sm bg-ash p-5">
+            <p className="text-card-title text-ink">Ersatzheizung, wenn es länger dauert</p>
+            <p className="mt-1 text-body text-graphite">
+              Lässt sich ein Ausfall nicht am selben Tag beheben, leihen wir Ihnen kostenlos mobile Heizgeräte, bis Ihre
+              Anlage wieder läuft.
+            </p>
+          </div>
+
           <p className="mt-6 text-body text-pewter">Jeder weitere Einsatz:</p>
           <dl className="mt-6 divide-y divide-line-soft border-y border-line-soft text-body">
             {[EMERGENCY_SERVICE.callOut, EMERGENCY_SERVICE.hourly].map((item) => (
