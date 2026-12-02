@@ -4,6 +4,11 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 
 ## Entscheidungen Inhaber / Produkt
 
+- [x] Eintrittscheck 130 € inkl. MwSt., separat berechnet (nicht verrechnet), Pflicht bei > 5 Jahre, keine Wartung in 12 Monaten oder bekannten Störungen.
+- [x] Empfehlungsprogramm: 50 € Gutschrift nach erster Wartung des neuen Mitglieds (/empfehlen).
+- [x] Fernüberwachung als „demnächst“, Vormerkung in der Buchung.
+- [ ] **Odoo-Abläufe:** Lead-Beschreibung enthält jetzt „EINTRITTSCHECK ERFORDERLICH“ und „EMPFOHLEN VON“. Team muss (a) den Check terminieren und berechnen, Vertragsbeginn erst danach setzen, (b) die 50 € Gutschrift nach der ersten Wartung buchen, (c) Vormerkungen für die Fernüberwachung sammeln. Am besten als Odoo-Aktivitäten/Tags automatisieren.
+
 - [x] **Ein Produkt:** Wartungs-Abo 349 €/Jahr (Umfang wie bisher „Standard“). Basis und Premium entfallen; Buchungs-API nimmt nur noch `standard` an.
 - [x] **Notrufservice exklusiv für Mitglieder**, Preise wie Bavaria Heizungstechnik (bavaria-heizungstechnik.de/notdienst): Anfahrt 178,50 €, 169,58 € je Monteur und angefangene Stunde, inkl. MwSt., Material nach Verbrauch.
 - [ ] Notruf: Wie erhalten Mitglieder die Notrufnummer (Begrüßungsmail, Kundenportal)? Wer fährt den Einsatz? In den AGB einen Abschnitt zum Notrufservice ergänzen.
@@ -17,6 +22,8 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 - [ ] **Vom Startseiten-Umbau entfernt**: Empfehlungsprogramm (`ReferralProgram`, `/api/referral`), Support-Formular (`SupportForm`, `/api/support`), Testimonials, Kennzahlen, Vergleichstabelle. APIs und Komponenten liegen noch im Repo. Sollen Empfehlung/Support woanders erreichbar sein (z. B. Kundenbereich) oder entfallen?
 
 ## Recht (Anwalt)
+
+- [ ] **AGB § 3 Abs. 5 Eintrittscheck** (130 €, Laufzeit beginnt erst nach Check ohne wesentliche Mängel, Rücktrittsrecht bei nicht behobenen Mängeln) und **Teilnahmebedingungen Empfehlungsprogramm** (/empfehlen) prüfen lassen.
 
 - [ ] **AGB § 10 Notrufservice** (neu): erster Einsatz kostenlos (Anfahrt + erste Stunde, einmal je 24 Monate, ab erster Wartung), Notfall-Definition, Telefon-Triage, Einsatz zählt auch bei Ursache außerhalb der Wärmepumpe. Prüfen lassen, v. a. Abs. 7 und die Werbeaussage „Erster Einsatz kostenlos“.
 

@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import Link from 'next/link'
-import { ACCOUNT_URL, PACKAGE } from '@/lib/site'
+import { ACCOUNT_URL, ENTRY_CHECK, PACKAGE } from '@/lib/site'
 import { buttonBase, buttonVariants } from '@/components/site/ButtonLink'
 import { cn } from '@/lib/utils'
 
@@ -19,6 +19,18 @@ const BRANDS = [
 ]
 
 const STEPS = ['Abo', 'Vertragsdaten', 'Abschluss']
+
+const AGE_LABELS = {
+  new: 'Bis 5 Jahre',
+  old: 'Älter als 5 Jahre',
+  unknown: 'Weiß ich nicht',
+}
+
+const MAINTENANCE_LABELS = {
+  yes: 'Ja',
+  no: 'Nein',
+  unknown: 'Weiß ich nicht',
+}
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
@@ -48,6 +60,13 @@ export default function BookingFlow() {
     lastName: '',
     email: '',
     phone: '',
+    // Eintrittscheck: Alter, letzte Wartung, bekannte Störungen
+    age: '' as '' | 'new' | 'old' | 'unknown',
+    lastMaintenance: '' as '' | 'yes' | 'no' | 'unknown',
+    knownIssues: '' as '' | 'no' | 'yes',
+    issueDetails: '',
+    referredBy: '',
+    remoteMonitoring: false,
     agbAccepted: false,
   })
 
@@ -57,8 +76,13 @@ export default function BookingFlow() {
   const selected = PACKAGE
   const monthly = Math.round((selected.price / 12) * 100) / 100
 
+  const entryCheckRequired = form.age !== 'new' || form.lastMaintenance !== 'yes' || form.knownIssues !== 'no'
+
   const isStep2Valid =
     form.brand !== '' &&
+    form.age !== '' &&
+    form.lastMaintenance !== '' &&
+    form.knownIssues !== '' &&
     /^\d{5}$/.test(form.plz) &&
     form.city !== '' &&
     form.street !== '' &&
@@ -93,6 +117,12 @@ export default function BookingFlow() {
           contractDuration: '2years',
           paymentFrequency: form.paymentFrequency,
           manufacturer: form.brand,
+          heatPumpAge: AGE_LABELS[form.age as keyof typeof AGE_LABELS],
+          lastMaintenance: MAINTENANCE_LABELS[form.lastMaintenance as keyof typeof MAINTENANCE_LABELS],
+          knownIssues: form.knownIssues === 'yes' ? form.issueDetails || 'Ja (ohne Beschreibung)' : 'Nein',
+          entryCheckRequired,
+          referredBy: form.referredBy.trim() || undefined,
+          remoteMonitoringInterest: form.remoteMonitoring,
         }),
       })
       const result = await response.json()
@@ -124,6 +154,10 @@ export default function BookingFlow() {
         }
       />
       <SummaryRow label="Marke" value={form.brand} />
+      {entryCheckRequired && (
+        <SummaryRow label="Eintrittscheck" value={`erforderlich, einmalig ${ENTRY_CHECK.price}`} />
+      )}
+      {form.referredBy.trim() && <SummaryRow label="Empfohlen von" value={form.referredBy.trim()} />}
       <SummaryRow label="Adresse" value={`${form.street}, ${form.plz} ${form.city}`} />
       <SummaryRow label="Kontakt" value={`${form.firstName} ${form.lastName} · ${form.email} · ${form.phone}`} />
     </dl>
@@ -244,6 +278,53 @@ export default function BookingFlow() {
             </select>
           </label>
 
+          <fieldset className="space-y-6">
+            <legend className="text-card-title text-ink">Zustand der Anlage</legend>
+            <ChoiceGroup
+              label="Wie alt ist Ihre Wärmepumpe?"
+              name="age"
+              value={form.age}
+              onChange={(v) => update('age', v)}
+              options={Object.entries(AGE_LABELS) as [typeof form.age, string][]}
+            />
+            <ChoiceGroup
+              label="Wurde sie in den letzten 12 Monaten gewartet?"
+              name="lastMaintenance"
+              value={form.lastMaintenance}
+              onChange={(v) => update('lastMaintenance', v)}
+              options={Object.entries(MAINTENANCE_LABELS) as [typeof form.lastMaintenance, string][]}
+            />
+            <ChoiceGroup
+              label="Sind Störungen bekannt?"
+              name="knownIssues"
+              value={form.knownIssues}
+              onChange={(v) => update('knownIssues', v)}
+              options={[
+                ['no', 'Nein'],
+                ['yes', 'Ja'],
+              ]}
+            />
+            {form.knownIssues === 'yes' && (
+              <Field label="Was fällt Ihnen auf? (optional)">
+                <input
+                  value={form.issueDetails}
+                  onChange={(e) => update('issueDetails', e.target.value)}
+                  className={inputClass}
+                />
+              </Field>
+            )}
+            {form.age && form.lastMaintenance && form.knownIssues && entryCheckRequired && (
+              <div className="rounded-sm bg-ash p-5 text-body text-graphite">
+                <p className="font-medium text-ink">Für Ihre Anlage ist ein Eintrittscheck nötig</p>
+                <p className="mt-1">
+                  Wir prüfen Ihre Wärmepumpe einmal vor Ort, bevor die Mitgliedschaft beginnt. Der Check kostet einmalig{' '}
+                  {ENTRY_CHECK.price} inkl. MwSt. Ist die Anlage in Ordnung, beginnt Ihre Mitgliedschaft. Zeigt der
+                  Check Mängel, nennen wir Ihnen vorab den Festpreis für die Reparatur.
+                </p>
+              </div>
+            )}
+          </fieldset>
+
           <fieldset>
             <legend className="text-card-title text-ink">Adresse der Wärmepumpe</legend>
             <p className="mt-1 text-body text-pewter">Service-Gebiet: München und Umland</p>
@@ -317,6 +398,29 @@ export default function BookingFlow() {
             </div>
           </fieldset>
 
+          <fieldset className="space-y-4">
+            <legend className="text-card-title text-ink">Optional</legend>
+            <Field label="Wurden Sie von einem Mitglied empfohlen? Name oder E-Mail">
+              <input
+                value={form.referredBy}
+                onChange={(e) => update('referredBy', e.target.value)}
+                className={inputClass}
+              />
+            </Field>
+            <label className="flex cursor-pointer items-start gap-3 text-body text-graphite">
+              <input
+                type="checkbox"
+                checked={form.remoteMonitoring}
+                onChange={(e) => update('remoteMonitoring', e.target.checked)}
+                className="mt-0.5 size-5 shrink-0 accent-ink"
+              />
+              <span>
+                Für die Fernüberwachung vormerken. Sobald sie für Ihren Hersteller verfügbar ist, fragen wir Sie, ob Sie
+                sie nutzen möchten. Unverbindlich.
+              </span>
+            </label>
+          </fieldset>
+
           <div className="flex flex-col-reverse gap-3 md:flex-row">
             <button type="button" onClick={() => goTo(1)} className={cn(buttonBase, buttonVariants.secondary)}>
               Zurück
@@ -345,6 +449,7 @@ export default function BookingFlow() {
 
           <h2 className="mt-10 text-card-title text-ink">Nach der Buchung</h2>
           <ol className="mt-2 list-inside list-decimal text-body-lg text-graphite">
+            {entryCheckRequired && <li>Termin für den Eintrittscheck abstimmen ({ENTRY_CHECK.price})</li>}
             <li>Vertrag digital unterschreiben</li>
             <li>Zugangsdaten zum Kundenportal erhalten</li>
             <li>Wartungstermin im Portal buchen</li>
@@ -418,6 +523,44 @@ function SummaryRow({ label, value }: { label: string; value: string }) {
     <div className="flex justify-between gap-6 py-3">
       <dt className="shrink-0 text-pewter">{label}</dt>
       <dd className="text-right text-ink">{value}</dd>
+    </div>
+  )
+}
+
+function ChoiceGroup<T extends string>({
+  label,
+  name,
+  value,
+  onChange,
+  options,
+}: {
+  label: string
+  name: string
+  value: T | ''
+  onChange: (value: T) => void
+  options: [T, string][]
+}) {
+  return (
+    <div role="radiogroup" aria-label={label}>
+      <p className="text-body text-graphite">{label}</p>
+      <div className="mt-2 flex flex-wrap gap-1 rounded-sm bg-ash p-1">
+        {options.map(([optionValue, optionLabel]) => (
+          <label
+            key={optionValue}
+            className="flex min-h-11 flex-1 cursor-pointer items-center justify-center rounded-sm px-3 text-center text-button text-pewter transition-colors has-checked:bg-canvas has-checked:text-ink has-focus-visible:outline-2 has-focus-visible:outline-ink"
+          >
+            <input
+              type="radio"
+              name={name}
+              value={optionValue}
+              checked={value === optionValue}
+              onChange={() => onChange(optionValue)}
+              className="sr-only"
+            />
+            {optionLabel}
+          </label>
+        ))}
+      </div>
     </div>
   )
 }

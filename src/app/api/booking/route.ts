@@ -25,6 +25,14 @@ export async function POST(request: NextRequest) {
       )
     }
 
+    // Freitextfelder begrenzen, bevor sie in Odoo landen
+    data.referredBy = data.referredBy?.toString().slice(0, 200) || undefined
+    data.knownIssues = data.knownIssues?.toString().slice(0, 500) || undefined
+    data.heatPumpAge = data.heatPumpAge?.toString().slice(0, 50) || undefined
+    data.lastMaintenance = data.lastMaintenance?.toString().slice(0, 50) || undefined
+    data.entryCheckRequired = Boolean(data.entryCheckRequired)
+    data.remoteMonitoringInterest = Boolean(data.remoteMonitoringInterest)
+
     // Es gibt nur noch ein Produkt (Wartungs-Abo, in Odoo als „standard“ geführt)
     if (data.package !== 'standard') {
       return NextResponse.json(
