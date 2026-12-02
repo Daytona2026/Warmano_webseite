@@ -38,6 +38,20 @@ export const EMERGENCY_SERVICE = {
   },
 }
 
+// Eintrittscheck vor Beginn der Mitgliedschaft (AGB § 3 Abs. 4), separat berechnet
+export const ENTRY_CHECK = {
+  price: '130 €',
+  maxAgeYears: 5,
+  reasons: [
+    'Ihre Wärmepumpe ist älter als 5 Jahre,',
+    'die letzte Wartung liegt mehr als 12 Monate zurück oder ist nicht belegt, oder',
+    'es sind Störungen bekannt.',
+  ],
+}
+
+// Empfehlungsprogramm: Gutschrift für den Werbenden nach der ersten Wartung des neuen Mitglieds
+export const REFERRAL_BONUS = '50 €'
+
 // Kurzfassung der Regeln aus AGB § 10 (Preis-Sektion)
 export const EMERGENCY_RULES = [
   'Für Mitglieder mit laufendem Wartungsvertrag, deren Beiträge nicht im Rückstand sind.',
@@ -65,6 +79,16 @@ export const FAQ = [
       'Der Notrufservice ist exklusiv für Mitglieder und rund um die Uhr erreichbar. Die Notrufnummer finden Sie in Ihrem Kundenportal. Ab Ihrer ersten Wartung ist ein Einsatz je Vertragslaufzeit kostenlos: Anfahrt und erste Stunde übernehmen wir. Danach berechnen wir eine Anfahrtspauschale von 178,50 € pro Einsatz und 169,58 € je Monteur und angefangene Stunde, jeweils inkl. 19 % MwSt. Material kommt nach Verbrauch hinzu.',
   },
   {
+    question: 'Was ist der Eintrittscheck?',
+    answer:
+      'Bevor wir eine ältere oder unbekannte Anlage in die Mitgliedschaft aufnehmen, prüfen wir sie einmal vor Ort. Der Check kostet einmalig 130 € und ist nötig, wenn Ihre Wärmepumpe älter als 5 Jahre ist, die letzte Wartung mehr als 12 Monate zurückliegt oder Störungen bekannt sind. Ist die Anlage in Ordnung, beginnt Ihre Mitgliedschaft. Zeigt der Check Mängel, nennen wir Ihnen vorab den Festpreis für die Reparatur.',
+  },
+  {
+    question: 'Bekomme ich etwas, wenn ich Warmano empfehle?',
+    answer:
+      'Ja. Für jedes neue Mitglied, das bei der Buchung Ihren Namen angibt, schreiben wir Ihnen nach dessen erster Wartung 50 € gut. Details auf warmano.de/empfehlen.',
+  },
+  {
     question: 'In welchem Gebiet sind Sie unterwegs?',
     answer: 'In München und im Umland, im Umkreis von rund 30 km um die Stadt.',
   },
@@ -87,6 +111,7 @@ export const NAV_LINKS = [
 ]
 
 export const FOOTER_LINKS = [
+  { label: 'Empfehlen', href: '/empfehlen' },
   { label: 'Ratgeber', href: '/blog' },
   { label: 'Impressum', href: '/impressum' },
   { label: 'Datenschutz', href: '/datenschutz' },

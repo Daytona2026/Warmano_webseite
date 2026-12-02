@@ -65,6 +65,15 @@ export interface BookingData {
   // Additional
   preferredDate?: string
   message?: string
+  // Eintrittscheck (AGB § 3 Abs. 4)
+  heatPumpAge?: string
+  lastMaintenance?: string
+  knownIssues?: string
+  entryCheckRequired?: boolean
+  // Empfehlungsprogramm: Name oder E-Mail des werbenden Mitglieds
+  referredBy?: string
+  // Fernüberwachung (noch nicht verfügbar): unverbindlich vorgemerkt
+  remoteMonitoringInterest?: boolean
 }
 
 /**
@@ -353,6 +362,14 @@ Wärmepumpe:
 - Modell: ${data.model || 'Nicht angegeben'}
 - Installationsjahr: ${data.installationYear || 'Nicht angegeben'}
 
+Zustand der Anlage:
+- Alter: ${data.heatPumpAge || 'Nicht angegeben'}
+- Wartung in den letzten 12 Monaten: ${data.lastMaintenance || 'Nicht angegeben'}
+- Bekannte Störungen: ${data.knownIssues || 'Nicht angegeben'}
+${data.entryCheckRequired ? '>>> EINTRITTSCHECK ERFORDERLICH (130 € inkl. MwSt., separat berechnen; Mitgliedschaft beginnt erst danach)' : 'Kein Eintrittscheck erforderlich'}
+
+${data.referredBy ? `>>> EMPFOHLEN VON: ${data.referredBy} (50 € Gutschrift nach erster Wartung des neuen Mitglieds)` : ''}
+${data.remoteMonitoringInterest ? 'Fernüberwachung: vorgemerkt (unverbindlich)' : ''}
 ${data.preferredDate ? `Wunschtermin: ${data.preferredDate}` : ''}
 ${data.message ? `Nachricht: ${data.message}` : ''}
   `.trim()

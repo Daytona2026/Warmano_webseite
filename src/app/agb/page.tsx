@@ -61,6 +61,15 @@ export default function AGBPage() {
           (4) Der Anbieter ist berechtigt, die Wartungsleistungen durch qualifizierte Subunternehmer erbringen zu
           lassen.
         </p>
+        <p>
+          (5) Eintrittscheck: Ist die Wärmepumpe älter als fünf Jahre, liegt die letzte Wartung mehr als zwölf Monate
+          zurück oder ist sie nicht belegt, oder sind Störungen bekannt, prüft der Anbieter die Anlage vor Beginn der
+          Mitgliedschaft einmalig vor Ort (Eintrittscheck). Der Eintrittscheck kostet 130 € inkl. MwSt. und wird
+          gesondert berechnet. Die Laufzeit nach § 4 beginnt erst, wenn der Eintrittscheck ohne wesentliche Mängel
+          abgeschlossen ist. Zeigt der Eintrittscheck wesentliche Mängel, nennt der Anbieter vorab einen Festpreis für
+          die Reparatur. Lässt der Kunde die Mängel nicht beheben, kann jede Partei vom Wartungsvertrag zurücktreten;
+          der Eintrittscheck bleibt zu bezahlen.
+        </p>
       </section>
 
       <section>

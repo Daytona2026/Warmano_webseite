@@ -316,6 +316,13 @@ export default function DatenschutzPage() {
           Kündigung (Art. 6 Abs. 1 lit. b und lit. c DSGVO). Die Daten werden gelöscht, sobald sie dafür nicht mehr
           erforderlich sind und keine gesetzlichen Aufbewahrungsfristen entgegenstehen.
         </p>
+        <p>
+          Geben Sie bei der Buchung an, von wem Sie empfohlen wurden, speichern wir diese Angabe in Odoo, um dem
+          werbenden Mitglied die Gutschrift aus unserem Empfehlungsprogramm zuzuordnen (Art. 6 Abs. 1 lit. f DSGVO).
+          Ihre Angaben zum Zustand der Anlage nutzen wir, um zu prüfen, ob ein Eintrittscheck nötig ist (Art. 6 Abs. 1
+          lit. b DSGVO). Merken Sie sich für die Fernüberwachung vor, speichern wir nur diesen Wunsch; ein Zugriff auf
+          Ihre Anlage erfolgt erst nach einer gesonderten Einwilligung.
+        </p>
 
         <h3>Anfrage per E-Mail, Telefon oder Telefax</h3>
         <p>

@@ -1,4 +1,4 @@
-import { BOOKING_PATH, EMERGENCY_RULES, EMERGENCY_SERVICE, PACKAGE } from '@/lib/site'
+import { BOOKING_PATH, EMERGENCY_RULES, EMERGENCY_SERVICE, ENTRY_CHECK, PACKAGE } from '@/lib/site'
 import ButtonLink from '@/components/site/ButtonLink'
 
 // Ein Produkt: Wartungs-Abo für 349 € im Jahr. Darunter der Notrufservice für Mitglieder.
@@ -18,6 +18,7 @@ export default function Preis() {
               <li key={service}>{service}</li>
             ))}
           </ul>
+          <p className="mt-4 text-body text-pewter">Demnächst: Fernüberwachung Ihrer Anlage</p>
         </div>
 
         {/* Mobil klebt der Button unten, solange der Abschnitt im Bild ist */}
@@ -28,8 +29,10 @@ export default function Preis() {
         </div>
 
         <p className="mt-4 text-center text-fine-print text-pewter">
-          Preise inkl. MwSt. Anfahrt und Protokoll immer inklusive. Laufzeit 24 Monate mit zwei Wartungen. Danach
-          verlängern Sie mit einem Klick, sonst endet der Vertrag von selbst. Zahlung monatlich oder jährlich im Voraus.
+          Preise inkl. MwSt. Anfahrt und Protokoll immer inklusive. Für Anlagen älter als 5 Jahre, ohne Wartung in den
+          letzten 12 Monaten oder mit bekannten Störungen ist vorab ein Eintrittscheck für einmalig {ENTRY_CHECK.price}{' '}
+          nötig. Laufzeit 24 Monate mit zwei Wartungen. Danach verlängern Sie mit einem Klick, sonst endet der Vertrag
+          von selbst. Zahlung monatlich oder jährlich im Voraus.
         </p>
 
         <div id="notruf" className="mt-16 scroll-mt-20 border-t border-line-soft pt-12">
