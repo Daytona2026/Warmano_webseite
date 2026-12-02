@@ -1,4 +1,4 @@
-import { BOOKING_PATH, EMERGENCY_SERVICE, PACKAGE } from '@/lib/site'
+import { BOOKING_PATH, EMERGENCY_RULES, EMERGENCY_SERVICE, PACKAGE } from '@/lib/site'
 import ButtonLink from '@/components/site/ButtonLink'
 
 // Ein Produkt: Wartungs-Abo für 349 € im Jahr. Darunter der Notrufservice für Mitglieder.
@@ -35,9 +35,18 @@ export default function Preis() {
         <div id="notruf" className="mt-16 scroll-mt-20 border-t border-line-soft pt-12">
           <h3 className="text-card-title text-ink">Exklusiv für Mitglieder: Notrufservice</h3>
           <p className="mt-2 text-body-lg text-graphite">
-            Nur Mitglieder erreichen uns rund um die Uhr. Die Notrufnummer finden Sie in Ihrem Kundenportal. Ein Einsatz
-            wird nach Aufwand berechnet.
+            Nur Mitglieder erreichen uns rund um die Uhr. Die Notrufnummer finden Sie in Ihrem Kundenportal.
           </p>
+
+          <div className="mt-6 rounded-sm bg-ash p-5">
+            <p className="text-card-title text-ink">Ihr erster Einsatz ist kostenlos</p>
+            <p className="mt-1 text-body text-graphite">
+              Anfahrt und erste Stunde im Wert von {EMERGENCY_SERVICE.freeFirstValue} übernehmen wir, einmal je
+              Vertragslaufzeit, ab Ihrer ersten Wartung.
+            </p>
+          </div>
+
+          <p className="mt-6 text-body text-pewter">Jeder weitere Einsatz:</p>
           <dl className="mt-6 divide-y divide-line-soft border-y border-line-soft text-body">
             {[EMERGENCY_SERVICE.callOut, EMERGENCY_SERVICE.hourly].map((item) => (
               <div key={item.label} className="flex items-baseline justify-between gap-6 py-4">
@@ -53,9 +62,31 @@ export default function Preis() {
             ))}
           </dl>
           <p className="mt-4 text-fine-print text-pewter">
-            Preise inkl. 19 % MwSt. Ersatzteile und Material berechnen wir gesondert nach Verbrauch. Am Telefon sagen
-            wir Ihnen vorab, womit Sie rechnen können.
+            Preise inkl. 19 % MwSt. Ersatzteile und Material berechnen wir gesondert nach Verbrauch, auch beim
+            kostenlosen Einsatz. Am Telefon sagen wir Ihnen vorab, womit Sie rechnen können.
           </p>
+
+          <details className="group mt-6 border-y border-line-soft">
+            <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-6 py-4 text-body font-medium text-ink [&::-webkit-details-marker]:hidden">
+              Regeln zum Notrufservice
+              <span className="relative size-4 shrink-0" aria-hidden>
+                <span className="absolute top-1/2 left-0 h-[1.5px] w-4 -translate-y-1/2 bg-ink" />
+                <span className="absolute top-0 left-1/2 h-4 w-[1.5px] -translate-x-1/2 bg-ink group-open:hidden" />
+              </span>
+            </summary>
+            <ul className="list-disc space-y-2 pb-5 pl-5 text-body text-graphite">
+              {EMERGENCY_RULES.map((rule) => (
+                <li key={rule}>{rule}</li>
+              ))}
+              <li>
+                Alle Einzelheiten stehen in{' '}
+                <a href="/agb" className="text-ink underline underline-offset-4">
+                  § 10 der AGB
+                </a>
+                .
+              </li>
+            </ul>
+          </details>
         </div>
       </div>
     </section>

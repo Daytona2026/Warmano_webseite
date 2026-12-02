@@ -27,6 +27,8 @@ export const PACKAGE = {
 // Notrufservice exklusiv für Mitglieder, Konditionen wie bei der Bavaria Heizungstechnik GmbH
 // (bavaria-heizungstechnik.de/notdienst, Stand Dezember 2026). Preise inkl. 19 % MwSt.
 export const EMERGENCY_SERVICE = {
+  // Erster Einsatz kostenlos: Anfahrt + erste Stunde, einmal je Vertragslaufzeit, ab der ersten Wartung (AGB § 10)
+  freeFirstValue: '348,08 €',
   callOut: { label: 'Anfahrtspauschale', price: '178,50 €', unit: 'einmalig pro Einsatz', net: '150,00 € netto' },
   hourly: {
     label: 'Notdienst-Stundensatz',
@@ -35,6 +37,17 @@ export const EMERGENCY_SERVICE = {
     net: '142,50 € netto',
   },
 }
+
+// Kurzfassung der Regeln aus AGB § 10 (Preis-Sektion)
+export const EMERGENCY_RULES = [
+  'Für Mitglieder mit laufendem Wartungsvertrag, deren Beiträge nicht im Rückstand sind.',
+  'Kostenloser Einsatz ab Ihrer ersten Wartung, einmal je Vertragslaufzeit von 24 Monaten. Nicht genutzt verfällt er am Laufzeitende, bei Verlängerung gibt es wieder einen.',
+  'Kostenlos sind Anfahrt und die erste angefangene Stunde eines Monteurs. Weitere Zeit, ein zweiter Monteur sowie Ersatzteile und Material kosten die Notdienstpreise.',
+  'Notfall heißt: Heizung oder Warmwasser fallen ganz aus, oder es droht ein Schaden, etwa durch Wasser oder Frost. Geräusche, Einstellungen oder Fehlermeldungen ohne Ausfall klären wir über einen regulären Termin.',
+  'Erst anrufen: Wir klären am Telefon, ob ein Notfall vorliegt, und helfen wenn möglich direkt. Telefonische Hilfe zählt nicht als Einsatz.',
+  'Nur für die Wärmepumpe aus Ihrem Vertrag, an der Vertragsadresse, im Umkreis von rund 30 km um München.',
+  'Liegt die Ursache außerhalb der Wärmepumpe, etwa beim Stromnetz oder der Hausinstallation, zählt der Einsatz trotzdem.',
+]
 
 // Sichtbare FAQ der Startseite; die ohne Platzhalter gehen auch in die strukturierten Daten
 export const FAQ = [
@@ -49,7 +62,7 @@ export const FAQ = [
   {
     question: 'Was kostet der Notrufservice?',
     answer:
-      'Der Notrufservice ist exklusiv für Mitglieder und rund um die Uhr erreichbar. Die Notrufnummer finden Sie in Ihrem Kundenportal. Wir berechnen eine Anfahrtspauschale von 178,50 € pro Einsatz und 169,58 € je Monteur und angefangene Stunde, jeweils inkl. 19 % MwSt. Material kommt nach Verbrauch hinzu.',
+      'Der Notrufservice ist exklusiv für Mitglieder und rund um die Uhr erreichbar. Die Notrufnummer finden Sie in Ihrem Kundenportal. Ab Ihrer ersten Wartung ist ein Einsatz je Vertragslaufzeit kostenlos: Anfahrt und erste Stunde übernehmen wir. Danach berechnen wir eine Anfahrtspauschale von 178,50 € pro Einsatz und 169,58 € je Monteur und angefangene Stunde, jeweils inkl. 19 % MwSt. Material kommt nach Verbrauch hinzu.',
   },
   {
     question: 'In welchem Gebiet sind Sie unterwegs?',

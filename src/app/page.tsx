@@ -35,7 +35,7 @@ export default function Home() {
           tone="night"
           mobilePosition="72% center"
           title="Auch nachts erreichbar"
-          subline="Notrufservice rund um die Uhr · Exklusiv für Mitglieder"
+          subline="Rund um die Uhr · Exklusiv für Mitglieder · Erster Einsatz kostenlos"
         >
           <ButtonLink href="#notruf" variant="photo">
             Preise ansehen
