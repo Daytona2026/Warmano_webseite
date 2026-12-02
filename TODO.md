@@ -18,6 +18,8 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 
 ## Recht (Anwalt)
 
+- [ ] **AGB § 10 Notrufservice** (neu): erster Einsatz kostenlos (Anfahrt + erste Stunde, einmal je 24 Monate, ab erster Wartung), Notfall-Definition, Telefon-Triage, Einsatz zählt auch bei Ursache außerhalb der Wärmepumpe. Prüfen lassen, v. a. Abs. 7 und die Werbeaussage „Erster Einsatz kostenlos“.
+
 - [ ] **Laufzeitmodell neu:** feste Laufzeit 24 Monate mit zwei Wartungen, keine automatische Verlängerung; Verlängerung um weitere 24 Monate nur durch ausdrückliche Zustimmung des Kunden (AGB § 4). Formulierung prüfen lassen. Offen: Preise bei Verlängerung.
 - [ ] Odoo: Sign-Vorlage und Abo-Produkt auf 24 Monate und das eine Paket umstellen (Website sendet jetzt `contractDuration: '2years'`, `package: 'standard'`).
 

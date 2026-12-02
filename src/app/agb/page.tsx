@@ -172,7 +172,48 @@ export default function AGBPage() {
       </section>
 
       <section>
-        <h2>§ 10 Schlussbestimmungen</h2>
+        <h2>§ 10 Notrufservice für Mitglieder</h2>
+        <p>
+          (1) Kunden mit laufendem Wartungsvertrag, deren Zahlungen nicht im Rückstand sind (Mitglieder), können den
+          Notrufservice rund um die Uhr nutzen. Die Notrufnummer erhalten Mitglieder ausschließlich über das
+          Kundenportal.
+        </p>
+        <p>
+          (2) Ein Notfall liegt vor, wenn Heizung oder Warmwasser vollständig ausfallen oder ein Schaden an Gebäude oder
+          Anlage droht, insbesondere durch Wasseraustritt oder Frost. Geräusche, Einstellungsfragen, Fragen zur
+          Effizienz sowie Fehlermeldungen ohne Ausfall sind kein Notfall; sie werden über einen regulären Termin
+          bearbeitet.
+        </p>
+        <p>
+          (3) Vor jedem Einsatz klärt der Anbieter telefonisch, ob ein Notfall vorliegt, und hilft nach Möglichkeit
+          direkt am Telefon. Telefonische Hilfe ist kostenfrei und gilt nicht als Einsatz.
+        </p>
+        <p>
+          (4) Ein Einsatz vor Ort wird berechnet mit einer Anfahrtspauschale von 178,50 € je Einsatz und 169,58 € je
+          Monteur und angefangene Stunde, jeweils inkl. 19 % MwSt. Ersatzteile und Material werden nach Verbrauch
+          gesondert berechnet. Die voraussichtlichen Kosten nennt der Anbieter vorab am Telefon.
+        </p>
+        <p>
+          (5) Kostenloser erster Einsatz: Einmal je Vertragslaufzeit von 24 Monaten entfallen für einen Einsatz vor Ort
+          die Anfahrtspauschale und die erste angefangene Stunde eines Monteurs. Der Anspruch besteht ab Durchführung
+          der ersten Wartung. Weitere Arbeitszeit, ein zweiter Monteur sowie Ersatzteile und Material werden nach Abs. 4
+          berechnet. Wird der kostenlose Einsatz innerhalb der Vertragslaufzeit nicht genutzt, verfällt er mit deren
+          Ende; er ist nicht übertragbar und wird nicht ausgezahlt. Bei einer Verlängerung nach § 4 Abs. 3 entsteht der
+          Anspruch für die neue Vertragslaufzeit erneut.
+        </p>
+        <p>
+          (6) Der Notrufservice gilt nur für die im Vertrag genannte Wärmepumpe an der Vertragsadresse innerhalb des
+          Einsatzgebiets (München und Umland im Umkreis von rund 30 km).
+        </p>
+        <p>
+          (7) Liegt die Ursache außerhalb der Wärmepumpe, etwa bei einem Ausfall des öffentlichen Stromnetzes, bei
+          Eingriffen Dritter oder bei Schäden an der Hausinstallation, gilt ein Einsatz vor Ort dennoch als erbracht;
+          ein noch offener kostenloser Einsatz nach Abs. 5 wird damit verbraucht.
+        </p>
+      </section>
+
+      <section>
+        <h2>§ 11 Schlussbestimmungen</h2>
         <p>(1) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts.</p>
         <p>
           (2) Ist der Kunde Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches
