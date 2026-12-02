@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { hasImage } from '@/lib/images'
 
 const STEPS = [
-  { title: 'Paket wählen', text: 'Online in wenigen Minuten. Gerät angeben, Wunschzeitraum aussuchen.' },
+  { title: 'Online buchen', text: 'In wenigen Minuten. Gerät angeben, Wunschzeitraum aussuchen.' },
   { title: 'Wartung vor Ort', text: 'Nach Herstellervorgabe, mit Messwerten und Fotos. Dauer rund zwei Stunden.' },
   { title: 'Wir melden uns wieder', text: 'Ein Jahr später automatisch. Sie müssen an nichts denken.' },
 ]
