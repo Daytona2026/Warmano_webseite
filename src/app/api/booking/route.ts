@@ -33,8 +33,8 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Keine Erstlaufzeit über 24 Monate (§ 309 Nr. 9 BGB): 3-Jahres-Verträge werden nicht mehr angenommen
-    if (data.contractDuration !== '1year') {
+    // Feste Laufzeit 24 Monate (§ 309 Nr. 9 a BGB), Verlängerung nur durch aktive Bestätigung
+    if (data.contractDuration !== '2years') {
       return NextResponse.json(
         { success: false, error: 'Ungültige Vertragslaufzeit' },
         { status: 400 }

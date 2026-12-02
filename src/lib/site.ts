@@ -62,7 +62,7 @@ export const FAQ = [
   {
     question: 'Wie kann ich kündigen?',
     answer:
-      'Jederzeit online über den Button „Vertrag kündigen“ im Footer oder im Kundenkonto. [Fristen gemäß finaler AGB.]',
+      'Gar nicht nötig: Der Vertrag läuft 24 Monate und endet dann von selbst, wenn Sie ihn nicht aktiv verlängern. Eine Kündigung aus wichtigem Grund ist jederzeit online über den Button „Vertrag kündigen“ im Footer möglich.',
   },
 ]
 

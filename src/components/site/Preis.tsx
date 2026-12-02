@@ -28,7 +28,8 @@ export default function Preis() {
         </div>
 
         <p className="mt-4 text-center text-fine-print text-pewter">
-          Preise inkl. MwSt. Anfahrt und Protokoll immer inklusive. Laufzeit [12] Monate, danach monatlich kündbar.
+          Preise inkl. MwSt. Anfahrt und Protokoll immer inklusive. Laufzeit 24 Monate mit zwei Wartungen. Danach
+          verlängern Sie mit einem Klick, sonst endet der Vertrag von selbst. Zahlung monatlich oder jährlich im Voraus.
         </p>
 
         <div id="notruf" className="mt-16 scroll-mt-20 border-t border-line-soft pt-12">

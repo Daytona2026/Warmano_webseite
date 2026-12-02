@@ -66,12 +66,22 @@ export default function AGBPage() {
       <section>
         <h2>§ 4 Vertragslaufzeit und Kündigung</h2>
         <p>
-          (1) Der Vertrag hat eine Erstlaufzeit von [12] Monaten. Danach verlängert er sich auf unbestimmte Zeit und
-          kann jederzeit mit einer Frist von einem Monat gekündigt werden.
+          (1) Der Vertrag hat eine feste Laufzeit von 24 Monaten ab Vertragsbeginn. Eine ordentliche Kündigung während
+          der Laufzeit ist ausgeschlossen. Innerhalb der Laufzeit sind zwei Wartungen enthalten, je eine pro
+          Vertragsjahr.
         </p>
-        <p>(2) Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.</p>
         <p>
-          (3) Die Kündigung bedarf der Textform (E-Mail an info@warmano.de genügt). Sie kann außerdem jederzeit online
+          (2) Der Vertrag endet mit Ablauf der Laufzeit, ohne dass es einer Kündigung bedarf. Er verlängert sich nicht
+          automatisch.
+        </p>
+        <p>
+          (3) Der Anbieter bietet dem Kunden rechtzeitig vor Ablauf der Laufzeit an, den Vertrag um weitere 24 Monate zu
+          verlängern. Die Verlängerung kommt nur zustande, wenn der Kunde ihr ausdrücklich zustimmt, zum Beispiel im
+          Kundenportal oder per E-Mail.
+        </p>
+        <p>(4) Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.</p>
+        <p>
+          (5) Die Kündigung bedarf der Textform (E-Mail an info@warmano.de genügt). Sie kann außerdem jederzeit online
           über den Button „Vertrag kündigen“ auf warmano.de/kuendigen erklärt werden.
         </p>
       </section>

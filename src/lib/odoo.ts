@@ -55,8 +55,8 @@ export interface BookingData {
   city: string
   // Booking details
   package: 'basis' | 'standard' | 'premium'
-  // Nur 12 Monate Erstlaufzeit (§ 309 Nr. 9 BGB); 3-Jahres-Verträge entfallen
-  contractDuration: '1year'
+  // Feste Laufzeit 24 Monate (Maximum nach § 309 Nr. 9 a BGB), keine automatische Verlängerung
+  contractDuration: '2years'
   paymentFrequency: 'yearly' | 'monthly'
   // Heat pump info
   manufacturer: string
@@ -333,7 +333,7 @@ export async function createLead(data: BookingData): Promise<number> {
   }
 
   const durationNames = {
-    '1year': '12 Monate',
+    '2years': '24 Monate (endet ohne aktive Verlängerung)',
   }
 
   const paymentNames = {
@@ -939,8 +939,8 @@ export async function createSubscription(data: {
   partnerId: number
   productId: number
   packageName: string
-  // Nur 12 Monate Erstlaufzeit (§ 309 Nr. 9 BGB); 3-Jahres-Verträge entfallen
-  contractDuration: '1year'
+  // Feste Laufzeit 24 Monate (Maximum nach § 309 Nr. 9 a BGB), keine automatische Verlängerung
+  contractDuration: '2years'
 }): Promise<{
   success: boolean
   subscriptionId?: number
@@ -950,7 +950,7 @@ export async function createSubscription(data: {
     // Calculate end date based on duration
     const startDate = new Date()
     const endDate = new Date()
-    endDate.setFullYear(endDate.getFullYear() + 1)
+    endDate.setFullYear(endDate.getFullYear() + 2)
 
     const subscriptionId = await execute('sale.subscription', 'create', [
       {
@@ -1291,8 +1291,8 @@ export async function createSubscriptionOrder(data: {
   partnerId: number
   packageName: string
   packagePrice: number
-  // Nur 12 Monate Erstlaufzeit (§ 309 Nr. 9 BGB); 3-Jahres-Verträge entfallen
-  contractDuration: '1year'
+  // Feste Laufzeit 24 Monate (Maximum nach § 309 Nr. 9 a BGB), keine automatische Verlängerung
+  contractDuration: '2years'
   paymentFrequency: 'yearly' | 'monthly'
 }): Promise<{
   success: boolean
@@ -1335,7 +1335,7 @@ export async function createSubscriptionOrder(data: {
 
     // 2. Pricing: Jahrespreis des Pakets
     const unitPrice = data.packagePrice
-    const contractYears = 1
+    const contractYears = 2
 
     // 3. Find or create a subscription plan/template
     let planId: number | null = null

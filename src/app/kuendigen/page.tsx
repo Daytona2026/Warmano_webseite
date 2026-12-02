@@ -17,8 +17,8 @@ export default function KuendigenPage() {
         <div className="mx-auto max-w-140">
           <h1 className="text-section-title text-ink">Vertrag kündigen</h1>
           <p className="mt-4 text-body-lg text-graphite">
-            Kündigen Sie Ihren Wartungsvertrag hier online. Sie erhalten danach eine Bestätigung. [Fristen gemäß finaler
-            AGB.]
+            Ihr Wartungsvertrag läuft 24 Monate und endet dann von selbst, wenn Sie ihn nicht aktiv verlängern. Hier
+            können Sie ihn online kündigen, zum Beispiel aus wichtigem Grund. Sie erhalten danach eine Bestätigung.
           </p>
           <CancellationForm />
         </div>

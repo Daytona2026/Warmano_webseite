@@ -18,12 +18,12 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 
 ## Recht (Anwalt)
 
-- [ ] AGB § 4 neu: Erstlaufzeit **[12]** Monate, danach unbefristet, monatlich kündbar (ersetzt 1-Jahres-Verlängerung und 3-Jahres-Vertrag, § 309 Nr. 9 BGB). Prüfen und Zahl bestätigen.
+- [ ] **Laufzeitmodell neu:** feste Laufzeit 24 Monate mit zwei Wartungen, keine automatische Verlängerung; Verlängerung um weitere 24 Monate nur durch ausdrückliche Zustimmung des Kunden (AGB § 4). Formulierung prüfen lassen. Offen: Preise bei Verlängerung.
+- [ ] Odoo: Sign-Vorlage und Abo-Produkt auf 24 Monate und das eine Paket umstellen (Website sendet jetzt `contractDuration: '2years'`, `package: 'standard'`).
+
 - [ ] Buchung: Button „Weiter zur Vertragsunterschrift“ – prüfen, ob der Vertragsschluss (Odoo Sign) die Button-Lösung nach § 312j Abs. 3 BGB erfüllt.
 - [ ] Datenschutz: BayLDA als Aufsichtsbehörde und Abschnitt „Buchung und Kündigungsformular“ ergänzt – prüfen lassen.
 
-- [ ] Feinzeile Pakete: „Laufzeit **[12]** Monate, danach monatlich kündbar.“ (`src/components/site/Pakete.tsx`)
-- [ ] FAQ „Wie kann ich kündigen?“ → „[Fristen gemäß finaler AGB.]“; ebenso Einleitung auf `/kuendigen`.
 - [ ] `/kuendigen`: Formular, Bestätigungsseite und Bestätigungs-Mail gegen § 312k BGB prüfen lassen.
 - [ ] AGB-Seite (`/agb`) inhaltlich prüfen – enthält ggf. noch 3-Jahres-Regelungen.
 - [ ] 3-Jahres-Zweige in `src/lib/odoo.ts` entfernt – Sign-Vorlage in Odoo prüfen (enthält ggf. noch „1. Jahr gratis“).
@@ -31,9 +31,6 @@ Offene Punkte vor dem Livegang. Platzhalter stehen im Code sichtbar in `[ECKIGEN
 
 ## Inhalte / Platzhalter
 
-- [ ] FAQ: „München und Umland: **[Landkreise/PLZ-Bereiche]**.“
-- [ ] FAQ: „**[Sole/Wasser ergänzen, falls angeboten.]**“
-- [ ] Protokoll-Beispiel: „Vorlauftemperatur – **[Wert]** °C“, „Techniker: **[Name]**“ (`src/components/site/Protokoll.tsx`)
 - [ ] „Beispielprotokoll als PDF“: erst mit echtem anonymisiertem PDF → `SAMPLE_PROTOCOL_PDF_URL` in `src/lib/site.ts` setzen.
 - [ ] Abschnitt „Wer zu Ihnen kommt“: erst mit echten Teamfotos bauen (`SHOW_TEAM_SECTION`), Aussage „Angestellte Fachkräfte … keine Subunternehmer“ vorher mit der Realität abgleichen.
 - [x] Seitentitel/Description neu, strukturierte Daten ohne erfundene Angaben (Telefon, Profile, Öffnungszeiten).

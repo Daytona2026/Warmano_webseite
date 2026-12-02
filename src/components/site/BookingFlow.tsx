@@ -30,7 +30,7 @@ function euro(amount: number) {
 }
 
 // Buchungsstrecke (früher BookingWidget). Schnittstelle zu /api/booking unverändert.
-// Erstlaufzeit immer 12 Monate – keine Verträge über 24 Monate (§ 309 Nr. 9 BGB).
+// Feste Laufzeit 24 Monate (Maximum nach § 309 Nr. 9 a BGB); Verlängerung nur durch aktive Bestätigung.
 export default function BookingFlow() {
   const [step, setStep] = useState(1)
   const [isSubmitting, setIsSubmitting] = useState(false)
@@ -90,7 +90,7 @@ export default function BookingFlow() {
           zipCode: form.plz,
           city: form.city,
           package: PACKAGE.id,
-          contractDuration: '1year',
+          contractDuration: '2years',
           paymentFrequency: form.paymentFrequency,
           manufacturer: form.brand,
         }),
@@ -114,7 +114,7 @@ export default function BookingFlow() {
   const summary = (
     <dl className="divide-y divide-line-soft border-y border-line-soft text-body">
       <SummaryRow label="Abo" value={selected.name} />
-      <SummaryRow label="Laufzeit" value="12 Monate" />
+      <SummaryRow label="Laufzeit" value="24 Monate, endet ohne aktive Verlängerung" />
       <SummaryRow
         label="Preis"
         value={
